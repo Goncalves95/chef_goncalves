@@ -60,9 +60,13 @@ export async function POST(req: NextRequest) {
   });
 
   if (!res.ok) {
-    // motivo real do Resend nos logs da Vercel (Deployments > Logs); nunca é mostrado ao visitante
-    console.error("Resend recusou o envio:", res.status, await res.text().catch(() => ""));
-    return NextResponse.json({ ok: false, error: "Não foi possível enviar agora. Tenta mais tarde." }, { status: 502 });
+    const detail = await res.text().catch(() => "");
+    // motivo real do Resend: fica nos logs da Vercel e na consola do navegador (não é segredo)
+    console.error("Resend recusou o envio:", res.status, detail);
+    return NextResponse.json(
+      { ok: false, error: "Não foi possível enviar agora. Tenta mais tarde.", detail: `${res.status} ${detail}`.slice(0, 400) },
+      { status: 502 },
+    );
   }
   return NextResponse.json({ ok: true });
 }

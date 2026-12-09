@@ -27,6 +27,7 @@ export default function ContactForm() {
       if (res.ok && data.ok) {
         setState("done");
       } else {
+        if (data.detail) console.error("Contacto:", data.detail);
         setError(data.error || "Algo correu mal. Tenta outra vez.");
         setState("error");
       }
