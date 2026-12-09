@@ -1,0 +1,21 @@
+{
+  "name": "chef-goncalves-studio",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "import-seed": "sanity dataset import ../seed/sanity-seed.ndjson production --replace"
+  },
+  "dependencies": {
+    "@sanity/vision": "^3",
+    "react": "^19",
+    "react-dom": "^19",
+    "sanity": "^3",
+    "styled-components": "^6"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}

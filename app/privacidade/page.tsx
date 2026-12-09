@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Privacidade e cookies" };
+
+export default function Privacy() {
+  return (
+    <div className="container">
+      <div className="page-head">
+        <p className="kicker">Legal</p>
+        <h1>Privacidade e cookies</h1>
+      </div>
+      <div style={{ maxWidth: 70 * 10, margin: "20px 0 60px" }}>
+        <p>
+          Este site é gerido por Fernando Gonçalves (Chef Gonçalves), Weinfelden, Suíça. Contacto: <b>ESCREVER-AQUI-O-TEU-EMAIL</b>.
+        </p>
+        <h2 style={{ fontSize: 22, margin: "26px 0 8px" }}>Que dados recolhemos</h2>
+        <p>
+          O site não tem contas nem formulários de utilizador. Os servidores de alojamento registam dados técnicos básicos (endereço IP,
+          navegador, página visitada) para segurança e funcionamento.
+        </p>
+        <h2 style={{ fontSize: 22, margin: "26px 0 8px" }}>Publicidade (Google AdSense)</h2>
+        <p>
+          Mostramos anúncios do Google AdSense. O Google e os seus parceiros podem usar cookies e identificadores para apresentar anúncios,
+          personalizados ou não, e medir o seu desempenho. Na Suíça, no Espaço Económico Europeu e no Reino Unido, só o fazem com o teu
+          consentimento, que podes dar, recusar ou alterar a qualquer momento na mensagem de privacidade do site. Podes também gerir a
+          personalização em <a href="https://adssettings.google.com">adssettings.google.com</a> e saber mais em{" "}
+          <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a>.
+        </p>
+        <h2 style={{ fontSize: 22, margin: "26px 0 8px" }}>Vídeos do YouTube</h2>
+        <p>
+          Os vídeos são incorporados com o modo de privacidade reforçado (youtube-nocookie.com). O YouTube só pode guardar dados quando
+          carregas no vídeo.
+        </p>
+        <h2 style={{ fontSize: 22, margin: "26px 0 8px" }}>Os teus direitos</h2>
+        <p>
+          Podes pedir acesso, correção ou eliminação dos teus dados, nos termos da lei suíça de proteção de dados (nLPD) e do RGPD, através do
+          email acima.
+        </p>
+      </div>
+    </div>
+  );
+}
