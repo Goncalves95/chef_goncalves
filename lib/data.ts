@@ -23,12 +23,18 @@ function byDateDesc<T extends { publishedAt: string }>(list: T[]): T[] {
   );
 }
 
+function splitSteps(steps: string[] | null | undefined): string[] {
+  return (steps ?? [])
+    .flatMap((block) => (block ?? "").split(/\r?\n/))
+    .map((line) => line.replace(/^\s*(?:[-–•*]|\d+[.)])\s+/, "").trim())   
+}
+
 function clean(recipe: Recipe): Recipe {
   return {
     ...recipe,
     categories: (recipe.categories ?? []).filter(Boolean),
     ingredientGroups: recipe.ingredientGroups ?? [],
-    steps: recipe.steps ?? [],
+    steps: splitSteps(recipe.steps),
     servings: recipe.servings || 4,
   };
 }
