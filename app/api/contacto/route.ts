@@ -11,8 +11,8 @@ const clean = (s: unknown, max: number) =>
   String(s ?? "").replace(/[\r\u0000]/g, "").trim().slice(0, max);
 
 export async function POST(req: NextRequest) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
+  const apiKey = process.env.RESEND_API_KEY?.trim().replace(/^["']|["']$/g, "");
+  const to = process.env.CONTACT_TO_EMAIL?.trim().replace(/^["']|["']$/g, "");
   if (!apiKey || !to) {
     return NextResponse.json({ ok: false, error: "O formulário ainda não está configurado." }, { status: 503 });
   }
@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.CONTACT_FROM || "Chef Gonçalves <onboarding@resend.dev>",
+      from: process.env.CONTACT_FROM?.trim() || "Chef Goncalves <onboarding@resend.dev>",
       to: [to],
       reply_to: email,
       subject: `Contacto do site: ${name}`,
@@ -60,6 +60,8 @@ export async function POST(req: NextRequest) {
   });
 
   if (!res.ok) {
+    // motivo real do Resend nos logs da Vercel (Deployments > Logs); nunca é mostrado ao visitante
+    console.error("Resend recusou o envio:", res.status, await res.text().catch(() => ""));
     return NextResponse.json({ ok: false, error: "Não foi possível enviar agora. Tenta mais tarde." }, { status: 502 });
   }
   return NextResponse.json({ ok: true });
