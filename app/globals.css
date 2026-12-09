@@ -204,4 +204,14 @@ h1, h2, h3 { font-family: var(--serif); color: #111; margin: 0; line-height: 1.2
 .site-footer .social { display: flex; gap: 22px; flex-wrap: wrap; }
 .site-footer .legal { display: flex; flex-direction: column; gap: 4px; text-align: right; font-size: 13px; color: #a8a8a8; }
 .site-footer .legal a { border-bottom-color: #555; }
+.site-footer .legal b { color: #fff; font-family: var(--sans); font-size: 13px; display: inline; }
 @media (max-width: 600px) { .site-footer .legal { text-align: left; } }
+
+/* ---------- formulário de contacto */
+.contact { display: grid; gap: 18px; }
+.contact label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.contact input, .contact textarea { font: inherit; font-weight: 400; padding: 11px 13px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--ink); width: 100%; }
+.contact input:focus, .contact textarea:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red); }
+.contact .btn { justify-self: start; }
+.contact .btn:disabled { opacity: .6; cursor: default; }
+.form-error { color: var(--red-dark); margin: 0; font-size: 14px; }

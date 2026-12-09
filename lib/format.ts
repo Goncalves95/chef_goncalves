@@ -6,6 +6,7 @@ export const siteUrl = SITE_URL;
 export const INSTAGRAM = process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/chefgoncalves.oficial/";
 export const TIKTOK = process.env.NEXT_PUBLIC_TIKTOK_URL || "https://www.tiktok.com/@chefgoncalves.oficial";
 export const RAIGON_URL = process.env.NEXT_PUBLIC_RAIGON_URL || "https://www.raigonlab.com/";
+
 export const YOUTUBE_CHANNEL = "https://www.youtube.com/@chefgoncalves.oficial";
 
 const FRACTIONS: Array<[number, string]> = [

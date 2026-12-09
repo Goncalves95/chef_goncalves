@@ -13,12 +13,17 @@ export default function Footer() {
           <a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href={TIKTOK} target="_blank" rel="noopener noreferrer">TikTok</a>
+          <Link href="/contacto">Contacto</Link>
         </nav>
         <div className="legal">
           <span>© {new Date().getFullYear()} Chef Gonçalves · <Link href="/privacidade">Privacidade</Link></span>
           <span>
             Site criado pela{" "}
-            <a href={RAIGON_URL} target="_blank" rel="noopener noreferrer">Raigon Lab</a>
+            {RAIGON_URL ? (
+              <a href={RAIGON_URL} target="_blank" rel="noopener noreferrer">Raigon Lab</a>
+            ) : (
+              <b>Raigon Lab</b>
+            )}
           </span>
         </div>
       </div>

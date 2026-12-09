@@ -11,12 +11,17 @@ export default function Privacy() {
       </div>
       <div style={{ maxWidth: 70 * 10, margin: "20px 0 60px" }}>
         <p>
-          Este site é gerido por Fernando Gonçalves (Chef Gonçalves), Weinfelden, Suíça. Contacto: <b>ESCREVER-AQUI-O-TEU-EMAIL</b>.
+          Este site é gerido por Fernando Gonçalves (Chef Gonçalves), Weinfelden, Suíça. Contacto através do <a href="/contacto">formulário de contacto</a>.
         </p>
         <h2 style={{ fontSize: 22, margin: "26px 0 8px" }}>Que dados recolhemos</h2>
         <p>
           O site não tem contas nem formulários de utilizador. Os servidores de alojamento registam dados técnicos básicos (endereço IP,
           navegador, página visitada) para segurança e funcionamento.
+        </p>
+        <h2 style={{ fontSize: 22, margin: "26px 0 8px" }}>Formulário de contacto</h2>
+        <p>
+          Se usares o formulário, o nome, o email e a mensagem são enviados por email (através do serviço Resend) só para te podermos responder.
+          Não os usamos para mais nada.
         </p>
         <h2 style={{ fontSize: 22, margin: "26px 0 8px" }}>Publicidade (Google AdSense)</h2>
         <p>
@@ -34,7 +39,7 @@ export default function Privacy() {
         <h2 style={{ fontSize: 22, margin: "26px 0 8px" }}>Os teus direitos</h2>
         <p>
           Podes pedir acesso, correção ou eliminação dos teus dados, nos termos da lei suíça de proteção de dados (nLPD) e do RGPD, através do
-          email acima.
+          formulário de contacto.
         </p>
       </div>
     </div>
