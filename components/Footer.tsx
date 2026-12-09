@@ -20,7 +20,7 @@ export default function Footer() {
           <span>
             Site criado pela{" "}
             {RAIGON_URL ? (
-              <a href={RAIGON_URL} target="_blank" rel="noopener noreferrer">Raigon Lab</a>
+              <a href={RAIGON_URL} target="_blank" rel="noopener noreferrer"><strong>raigonlab</strong></a>
             ) : (
               <b>Raigon Lab</b>
             )}
