@@ -26,7 +26,13 @@ function byDateDesc<T extends { publishedAt: string }>(list: T[]): T[] {
 function splitSteps(steps: string[] | null | undefined): string[] {
   return (steps ?? [])
     .flatMap((block) => (block ?? "").split(/\r?\n/))
-    .map((line) => line.replace(/^\s*(?:[-–•*]|\d+[.)])\s+/, "").trim())   
+    .map((line) =>
+      line
+        .replace(/[\u200B-\u200D\uFEFF]/g, "")
+        .replace(/^\s*(?:[-–•*]|\d+[.)])(?:\s+|$)/, "")
+        .trim(),
+    )
+    .filter((line) => /[\p{L}\p{N}]/u.test(line));
 }
 
 function clean(recipe: Recipe): Recipe {
