@@ -14,6 +14,7 @@ const RECIPE_FIELDS = `
   ingredientGroups[]{ title, items[]{ amount, unit, name, note } },
   steps, plating, tip,
   "categories": categories[]->{ ${CATEGORY_FIELDS} },
+  "relatedSlugs": relatedRecipes[]->slug.current,
   publishedAt
 `;
 
@@ -39,6 +40,7 @@ function clean(recipe: Recipe): Recipe {
   return {
     ...recipe,
     categories: (recipe.categories ?? []).filter(Boolean),
+    relatedSlugs: (recipe.relatedSlugs ?? []).filter(Boolean),
     ingredientGroups: recipe.ingredientGroups ?? [],
     steps: splitSteps(recipe.steps),
     servings: recipe.servings || 4,

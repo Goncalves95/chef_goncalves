@@ -15,6 +15,7 @@ const seedRecipes = recipes.map((r) => ({
   image: null,
   videoUrl: null,
   categories: r.categories.map((s) => catBySlug[s]),
+  relatedSlugs: r.related ?? [],
 }));
 const seedMenus = menus.map((m) => ({ _id: `menu-${m.slug}`, image: null, videoUrl: null, ...m }));
 writeFileSync(
@@ -74,6 +75,7 @@ for (const r of recipes) {
       steps: r.steps,
       plating: r.plating,
       tip: r.tip,
+      relatedRecipes: (r.related ?? []).map((s) => ({ _key: key("rel", s), _type: "reference", _ref: `recipe-${s}` })),
       publishedAt: r.publishedAt,
     }),
   );

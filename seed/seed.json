@@ -69,6 +69,13 @@
       "title": "Vegetariano",
       "kind": "principal",
       "order": 4
+    },
+    {
+      "_id": "category-bases-e-molhos",
+      "slug": "bases-e-molhos",
+      "title": "Bases e molhos",
+      "kind": "prato",
+      "order": 4
     }
   ],
   "recipes": [
@@ -101,6 +108,9 @@
           "kind": "principal",
           "order": 3
         }
+      ],
+      "related": [
+        "manteiga-noisette"
       ],
       "publishedAt": "2026-12-09T09:02:00Z",
       "ingredientGroups": [
@@ -198,7 +208,10 @@
       "plating": "Faz um traço de puré com as costas de uma colher, pousa 3 vieiras em triângulo, põe gotas de noisette com avelãs à volta e termina com ciboulette e flor de sal.",
       "tip": "Duas coisas fazem a diferença: vieira bem seca e frigideira bem quente.",
       "image": null,
-      "videoUrl": null
+      "videoUrl": null,
+      "relatedSlugs": [
+        "manteiga-noisette"
+      ]
     },
     {
       "_id": "recipe-filete-de-vaca-molho-de-vinho-do-porto",
@@ -374,7 +387,8 @@
       "plating": "Uma colherada de puré, o medalhão ao lado, cenouras em leque e o molho à volta (não por cima, para a crosta continuar estaladiça).",
       "tip": "O molho de Porto faz-se na véspera, e o jantar sai sem stress.",
       "image": null,
-      "videoUrl": null
+      "videoUrl": null,
+      "relatedSlugs": []
     },
     {
       "_id": "recipe-rabanada-de-brioche-calda-de-porto",
@@ -500,7 +514,8 @@
       "plating": "A rabanada quente, uma bola de gelado ao lado (o contraste quente e frio é o truque), calda em fio e raspa de laranja por cima.",
       "tip": null,
       "image": null,
-      "videoUrl": null
+      "videoUrl": null,
+      "relatedSlugs": []
     },
     {
       "_id": "recipe-tartaro-de-salmao-com-pepino",
@@ -614,7 +629,8 @@
       "plating": "Com um aro de 7 cm no centro do prato, põe uma camada de pepino, depois o salmão, pressionando de leve. Tira o aro, põe uma colher de crème fraîche, ciboulette picada e um fio de azeite. Serve com as torradas ao lado.",
       "tip": "Usa salmão indicado para consumo cru (na Suíça, \"Sushi-Lachs\" ou salmão congelado na origem) e compra-o no próprio dia.",
       "image": null,
-      "videoUrl": null
+      "videoUrl": null,
+      "relatedSlugs": []
     },
     {
       "_id": "recipe-peito-de-pato-molho-de-laranja",
@@ -776,7 +792,8 @@
       "plating": "Colherada de puré em traço, o peito fatiado em leque por cima, couve-de-bruxelas ao lado e o molho em fio. Mostra a fatia com a pele a estalar.",
       "tip": "Começar com a frigideira fria derrete a gordura devagar e deixa a pele fina e crocante.",
       "image": null,
-      "videoUrl": null
+      "videoUrl": null,
+      "relatedSlugs": []
     },
     {
       "_id": "recipe-panna-cotta-de-baunilha-coulis-de-framboesa",
@@ -886,7 +903,8 @@
       "plating": "Coulis por cima da panna cotta no copo, 3 framboesas frescas e uma folha de hortelã pequena. Para desenformar, mergulha o ramequim 5 segundos em água quente e vira sobre o prato.",
       "tip": null,
       "image": null,
-      "videoUrl": null
+      "videoUrl": null,
+      "relatedSlugs": []
     },
     {
       "_id": "recipe-burrata-coracoes-de-beterraba",
@@ -972,7 +990,8 @@
       "plating": "Os corações de beterraba em volta, a burrata ao centro aberta com a colher, mel em fio e avelãs por cima.",
       "tip": null,
       "image": null,
-      "videoUrl": null
+      "videoUrl": null,
+      "relatedSlugs": []
     },
     {
       "_id": "recipe-robalo-molho-de-manteiga-e-limao",
@@ -1089,7 +1108,8 @@
       "plating": "Puré de ervilhas em colherada, o robalo com a pele para cima e o molho à volta.",
       "tip": "Pressionar o peixe nos primeiros segundos evita que a pele enrole e garante crocância por igual.",
       "image": null,
-      "videoUrl": null
+      "videoUrl": null,
+      "relatedSlugs": []
     },
     {
       "_id": "recipe-fondant-de-chocolate-coracao-derretido",
@@ -1167,7 +1187,57 @@
       "plating": "Desenforma sobre o prato, uma bola de gelado de baunilha ao lado e framboesas frescas.",
       "tip": "Cada forno é diferente: faz um fondant de teste e ajusta o tempo. A massa pode ficar pronta no frigorífico até à hora de cozer.",
       "image": null,
-      "videoUrl": null
+      "videoUrl": null,
+      "relatedSlugs": []
+    },
+    {
+      "_id": "recipe-manteiga-noisette",
+      "slug": "manteiga-noisette",
+      "title": "Manteiga noisette (manteiga avelanada)",
+      "summary": "Manteiga dourada com aroma a avelã torrada. A base de molhos para peixe e marisco, massas e pastelaria.",
+      "servings": 4,
+      "activeTime": 10,
+      "categories": [
+        {
+          "_id": "category-bases-e-molhos",
+          "slug": "bases-e-molhos",
+          "title": "Bases e molhos",
+          "kind": "prato",
+          "order": 4
+        }
+      ],
+      "publishedAt": "2026-12-13T12:00:00Z",
+      "ingredientGroups": [
+        {
+          "title": null,
+          "items": [
+            {
+              "amount": 100,
+              "unit": "g",
+              "name": "manteiga sem sal",
+              "note": "rende cerca de 80 g de noisette"
+            },
+            {
+              "amount": null,
+              "unit": null,
+              "name": "Sal fino",
+              "note": "só se a manteiga não levar sal"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Corta a manteiga em cubos para derreter por igual. Usa uma frigideira ou um tachinho de fundo claro, para veres bem a cor.",
+        "Leva ao lume médio. A manteiga derrete, começa a fazer espuma e a estalar, porque a água está a evaporar. Mexe de vez em quando.",
+        "Quando o estalar acalmar, os sólidos do leite começam a ganhar cor no fundo. Mexe sempre, com a espátula a raspar o fundo.",
+        "Assim que a manteiga estiver cor de avelã e cheirar a frutos secos torrados, tira do lume sem esperar. Passa logo para uma taça, para parar a cozedura, porque um minuto a mais queima-a.",
+        "Usa quente, com os sedimentos escuros, que são o sabor. Se for para um molho delicado, coa por um pano fino."
+      ],
+      "plating": "Num prato de peixe ou marisco, deita a noisette quente à colher, mesmo antes de servir, para ainda chiar.",
+      "tip": "A noisette demora pouco a queimar e cheira mal quando passa do ponto. Fica de pé ao lado e tira do lume um segundo antes de achares que está pronta. Guarda no frigorífico até 1 semana, ou congela em formas de gelo.",
+      "image": null,
+      "videoUrl": null,
+      "relatedSlugs": []
     }
   ],
   "menus": [

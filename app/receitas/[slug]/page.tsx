@@ -7,6 +7,7 @@ import PrintButton from "@/components/PrintButton";
 import RecipeCard from "@/components/RecipeCard";
 import VideoEmbed from "@/components/VideoEmbed";
 import { getMenus, getRecipe, getRecipes } from "@/lib/data";
+import type { Recipe } from "@/lib/types";
 import { formatDate, ingredientText, isoDuration, siteUrl, youTubeId } from "@/lib/format";
 
 export const revalidate = 60;
@@ -43,6 +44,9 @@ export default async function RecipePage({ params }: Props) {
   const occasion = recipe.categories.find((c) => c.kind === "ocasiao");
   const course = recipe.categories.find((c) => c.kind === "prato");
   const menu = menus.find((m) => m.recipes.some((r) => r.slug === recipe.slug));
+  const bySlug = new Map(all.map((r) => [r.slug, r]));
+  const bases = (recipe.relatedSlugs ?? []).map((s) => bySlug.get(s)).filter((r): r is Recipe => Boolean(r));
+  const usedIn = all.filter((r) => r.slug !== recipe.slug && (r.relatedSlugs ?? []).includes(recipe.slug));
   const related = occasion
     ? all.filter((r) => r.slug !== recipe.slug && r.categories.some((c) => c.slug === occasion.slug)).slice(0, 3)
     : [];
@@ -135,6 +139,30 @@ export default async function RecipePage({ params }: Props) {
           </section>
         </div>
       </article>
+
+      {bases.length > 0 && (
+        <section className="no-print" style={{ marginBottom: 40 }}>
+          <h2 className="h2">Bases e receitas relacionadas</h2>
+          <p className="sub">Preparações usadas neste prato, cada uma com o seu passo a passo.</p>
+          <div className="grid">
+            {bases.map((r) => (
+              <RecipeCard key={r._id} recipe={r} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {usedIn.length > 0 && (
+        <section className="no-print" style={{ marginBottom: 40 }}>
+          <h2 className="h2">Usada em</h2>
+          <p className="sub">Pratos que levam esta receita.</p>
+          <div className="grid">
+            {usedIn.map((r) => (
+              <RecipeCard key={r._id} recipe={r} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <AdSlot />
 

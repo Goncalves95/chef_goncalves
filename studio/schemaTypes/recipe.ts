@@ -108,6 +108,14 @@ export const recipe = defineType({
     defineField({ name: "plating", title: "Empratamento", type: "text", rows: 3 }),
     defineField({ name: "tip", title: "Dica do chef", type: "text", rows: 2 }),
     defineField({
+      name: "relatedRecipes",
+      title: "Receitas relacionadas",
+      type: "array",
+      of: [defineArrayMember({ type: "reference", to: [{ type: "recipe" }] })],
+      description:
+        "Bases ou molhos usados neste prato (por exemplo manteiga noisette). Aparece uma secção com links; na receita da base aparece sozinho o 'Usada em'.",
+    }),
+    defineField({
       name: "publishedAt",
       title: "Data de publicação",
       type: "datetime",

@@ -15,6 +15,7 @@ export const categories = [
   { slug: "carne", title: "Carne", kind: "principal", order: 2 },
   { slug: "marisco", title: "Marisco", kind: "principal", order: 3 },
   { slug: "vegetariano", title: "Vegetariano", kind: "principal", order: 4 },
+  { slug: "bases-e-molhos", title: "Bases e molhos", kind: "prato", order: 4 },
 ];
 
 export const recipes = [
@@ -26,6 +27,7 @@ export const recipes = [
     servings: 4,
     activeTime: 35,
     categories: ["natal", "entrada", "marisco"],
+    related: ["manteiga-noisette"],
     publishedAt: "2026-12-09T09:02:00Z",
     ingredientGroups: [
       g("Vieiras", [i(12, null, "vieiras grandes, sem coral", "cerca de 350 g")]),
@@ -355,6 +357,32 @@ export const recipes = [
     ],
     plating: "Desenforma sobre o prato, uma bola de gelado de baunilha ao lado e framboesas frescas.",
     tip: "Cada forno é diferente: faz um fondant de teste e ajusta o tempo. A massa pode ficar pronta no frigorífico até à hora de cozer.",
+  },
+  // ---------------------------------------------------------------- BASES
+  {
+    slug: "manteiga-noisette",
+    title: "Manteiga noisette (manteiga avelanada)",
+    summary: "Manteiga dourada com aroma a avelã torrada. A base de molhos para peixe e marisco, massas e pastelaria.",
+    servings: 4,
+    activeTime: 10,
+    categories: ["bases-e-molhos"],
+    publishedAt: "2026-12-13T12:00:00Z",
+    ingredientGroups: [
+      g(null, [
+        i(100, "g", "manteiga sem sal", "rende cerca de 80 g de noisette"),
+        i(null, null, "Sal fino", "só se a manteiga não levar sal"),
+      ]),
+    ],
+    steps: [
+      "Corta a manteiga em cubos para derreter por igual. Usa uma frigideira ou um tachinho de fundo claro, para veres bem a cor.",
+      "Leva ao lume médio. A manteiga derrete, começa a fazer espuma e a estalar, porque a água está a evaporar. Mexe de vez em quando.",
+      "Quando o estalar acalmar, os sólidos do leite começam a ganhar cor no fundo. Mexe sempre, com a espátula a raspar o fundo.",
+      "Assim que a manteiga estiver cor de avelã e cheirar a frutos secos torrados, tira do lume sem esperar. Passa logo para uma taça, para parar a cozedura, porque um minuto a mais queima-a.",
+      "Usa quente, com os sedimentos escuros, que são o sabor. Se for para um molho delicado, coa por um pano fino.",
+    ],
+    plating:
+      "Num prato de peixe ou marisco, deita a noisette quente à colher, mesmo antes de servir, para ainda chiar.",
+    tip: "A noisette demora pouco a queimar e cheira mal quando passa do ponto. Fica de pé ao lado e tira do lume um segundo antes de achares que está pronta. Guarda no frigorífico até 1 semana, ou congela em formas de gelo.",
   },
 ];
 

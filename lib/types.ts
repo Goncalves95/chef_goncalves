@@ -34,6 +34,7 @@ export type Recipe = {
   plating?: string | null;
   tip?: string | null;
   categories: Category[];
+  relatedSlugs?: string[];
   publishedAt: string;
 };
 
