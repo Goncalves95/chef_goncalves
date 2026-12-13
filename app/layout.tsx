@@ -4,7 +4,10 @@ import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SeasonalTheme from "@/components/SeasonalTheme";
+import { getThemes } from "@/lib/data";
 import { siteUrl } from "@/lib/format";
+import { pickActive } from "@/lib/themes";
 
 const inter = localFont({
   src: [
@@ -37,10 +40,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const themes = await getThemes();
+  const initial = pickActive(themes);
   return (
-    <html lang="pt-PT" className={`${inter.variable} ${lora.variable}`}>
+    <html lang="pt-PT" className={`${inter.variable} ${lora.variable}`} data-theme={initial?.theme}>
       <body>
+        <SeasonalTheme themes={themes} initial={initial} />
         <Header />
         <main>{children}</main>
         <Footer />

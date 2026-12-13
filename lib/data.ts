@@ -1,6 +1,7 @@
 import seed from "@/seed/seed.json";
 import { client } from "./sanity";
 import type { Category, Guide, Menu, Recipe } from "./types";
+import { buildThemes, isThemeKey, type SeasonalThemeDoc } from "./themes";
 
 // Cache de 60 segundos; o webhook /api/revalidate limpa-a de imediato (etiqueta "content").
 const REVALIDATE = { next: { revalidate: 60, tags: ["content"] } };
@@ -155,4 +156,24 @@ export async function getGuides(): Promise<Guide[]> {
 export async function getGuide(slug: string): Promise<Guide | null> {
   const all = await getGuides();
   return all.find((g) => g.slug === slug) ?? null;
+}
+
+// ---------- Temas sazonais
+
+// Temas do Studio + calendário automático (ver lib/themes.ts). Nunca rebenta o site.
+export async function getThemes(): Promise<SeasonalThemeDoc[]> {
+  let custom: SeasonalThemeDoc[] = [];
+  try {
+    if (client) {
+      const list = await client.fetch<SeasonalThemeDoc[]>(
+        `*[_type == "seasonalTheme" && defined(theme) && defined(startsAt) && defined(endsAt)]{ _id, title, theme, startsAt, endsAt, enabled, bannerText, bannerLink }`,
+        {},
+        REVALIDATE,
+      );
+      custom = (list ?? []).filter((t) => isThemeKey(t.theme));
+    }
+  } catch {
+    custom = [];
+  }
+  return buildThemes(custom);
 }

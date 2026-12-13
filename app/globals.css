@@ -238,3 +238,18 @@ h1, h2, h3 { font-family: var(--serif); color: #111; margin: 0; line-height: 1.2
   .guide-tips li { grid-template-columns: 1fr; }
 }
 .guide-tips .pin { justify-self: start; }
+
+/* ---------- temas sazonais (ver lib/themes.ts) */
+.season-banner { background: var(--season-bg, var(--red)); color: var(--season-fg, #fff); text-align: center; font-size: 13.5px; font-weight: 500; padding: 8px 16px; line-height: 1.4; }
+.season-banner a { color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.season-banner a:hover { opacity: .85; }
+.season-effect { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15; }
+.ad { position: relative; z-index: 16; background: var(--paper); }
+@media (prefers-reduced-motion: reduce) { .season-effect { display: none; } }
+@media print { .season-effect, .season-banner { display: none !important; } }
+
+[data-theme="natal"] { --red: #b3121a; --red-dark: #8e0e14; --season-bg: #14452f; --season-fg: #fff; --rose: #f2f7f3; }
+[data-theme="ano-novo"] { --red: #9a6f13; --red-dark: #7a570e; --season-bg: #1b1b1b; --season-fg: #ecce73; --rose: #fbf6e8; }
+[data-theme="namorados"], [data-theme="namorados-br"] { --red: #c0143c; --red-dark: #9b0f30; --season-bg: #c0143c; --season-fg: #fff; --rose: #fff0f3; }
+[data-theme="pascoa"] { --red: #4f7d27; --red-dark: #3d6220; --season-bg: #e8f1dc; --season-fg: #2f4a17; --rose: #f4f8ee; }
+[data-theme="halloween"] { --red: #c24a00; --red-dark: #9c3b00; --season-bg: #1a1020; --season-fg: #ff9a3c; --rose: #fff4ec; }
