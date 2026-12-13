@@ -3,7 +3,21 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import SeasonalEffect from "./SeasonalEffect";
-import { isThemeKey, pickActive, type SeasonalThemeDoc } from "@/lib/themes";
+import { isThemeKey, pickActive, type SeasonalThemeDoc, type ThemeKey } from "@/lib/themes";
+
+// Para ?tema=: a edição que está ativa, senão a próxima, senão a mais recente.
+function previewDoc(themes: SeasonalThemeDoc[], key: ThemeKey): SeasonalThemeDoc {
+  const now = Date.now();
+  const same = themes.filter((t) => t.theme === key && t.enabled !== false);
+  const active = same.find((t) => Date.parse(t.startsAt) <= now && now < Date.parse(t.endsAt));
+  const next = same
+    .filter((t) => Date.parse(t.startsAt) > now)
+    .sort((x, y) => Date.parse(x.startsAt) - Date.parse(y.startsAt))[0];
+  const latest = [...same].sort((x, y) => Date.parse(y.startsAt) - Date.parse(x.startsAt))[0];
+  return (
+    active ?? next ?? latest ?? { _id: `preview-${key}`, title: key, theme: key, startsAt: "", endsAt: "" }
+  );
+}
 
 // Decide o tema pelo relógio do navegador (muda à hora certa, sem esperar pela cache)
 // e permite pré-visualizar com ?tema=natal (ou ano-novo, namorados, pascoa, halloween).
@@ -20,15 +34,7 @@ export default function SeasonalTheme({
     const forced = new URLSearchParams(window.location.search).get("tema");
     const compute = (): SeasonalThemeDoc | null => {
       if (isThemeKey(forced)) {
-        return (
-          themes.find((t) => t.theme === forced && t.enabled !== false) ?? {
-            _id: `preview-${forced}`,
-            title: forced,
-            theme: forced,
-            startsAt: "",
-            endsAt: "",
-          }
-        );
+        return previewDoc(themes, forced);
       }
       return pickActive(themes, new Date());
     };

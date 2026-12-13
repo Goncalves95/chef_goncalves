@@ -101,11 +101,11 @@ function defaultsForYear(y: number): SeasonalThemeDoc[] {
   });
   const e = easter(y);
   return [
-    mk("natal", "Natal", zurichMidnight(y, 12, 1), zurichMidnight(y, 12, 26), "Época de Natal: as receitas para a ceia", "/categoria/natal"),
-    mk("ano-novo", "Ano Novo", zurichMidnight(y, 12, 26), zurichMidnight(y + 1, 1, 4), "Ano Novo: um menu para brindar", "/categoria/ano-novo"),
+    mk("natal", "Natal", zurichMidnight(y, 12, 1), zurichMidnight(y, 12, 26), "Feliz Natal! As receitas para a ceia", "/categoria/natal"),
+    mk("ano-novo", "Ano Novo", zurichMidnight(y, 12, 26), zurichMidnight(y + 1, 1, 11), `Feliz Ano Novo ${y + 1}! O menu para brindar`, "/categoria/ano-novo"),
     mk("namorados", "Dia dos Namorados", zurichMidnight(y, 2, 7), zurichMidnight(y, 2, 15), "Dia dos Namorados: um jantar a dois", "/categoria/dia-dos-namorados"),
     mk("namorados-br", "Dia dos Namorados (Brasil)", zurichMidnight(y, 6, 5), zurichMidnight(y, 6, 14), "Dia dos Namorados no Brasil: um jantar a dois", "/categoria/dia-dos-namorados"),
-    mk("pascoa", "Páscoa", zurichMidnight(y, e.m, e.d - 14), zurichMidnight(y, e.m, e.d + 2), "Páscoa: receitas para a mesa de festa", "/receitas"),
+    mk("pascoa", "Páscoa", zurichMidnight(y, e.m, e.d - 14), zurichMidnight(y, e.m, e.d + 2), "Feliz Páscoa! Receitas para a mesa de festa", "/receitas"),
     mk("halloween", "Halloween", zurichMidnight(y, 10, 24), zurichMidnight(y, 11, 1), "Halloween: sabores de arrepiar", "/receitas"),
   ];
 }
