@@ -13,6 +13,7 @@ export default function Footer() {
           <a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href={TIKTOK} target="_blank" rel="noopener noreferrer">TikTok</a>
+          <Link href="/guia">Guia</Link>
           <Link href="/contacto">Contacto</Link>
         </nav>
         <div className="legal">

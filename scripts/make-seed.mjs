@@ -1,6 +1,7 @@
 // Gera seed/seed.json (site sem Sanity) e seed/sanity-seed.ndjson (importação no Sanity).
 import { writeFileSync } from "node:fs";
 import { categories, recipes, menus } from "../seed/source.mjs";
+import { guides } from "../seed/guides.mjs";
 
 const key = (...parts) => parts.join("-").replace(/[^a-z0-9-]/gi, "").slice(0, 40);
 
@@ -18,7 +19,16 @@ const seedRecipes = recipes.map((r) => ({
 const seedMenus = menus.map((m) => ({ _id: `menu-${m.slug}`, image: null, videoUrl: null, ...m }));
 writeFileSync(
   new URL("../seed/seed.json", import.meta.url),
-  JSON.stringify({ categories: cats, recipes: seedRecipes, menus: seedMenus }, null, 2),
+  JSON.stringify(
+    {
+      categories: cats,
+      recipes: seedRecipes,
+      menus: seedMenus,
+      guides: guides.map((g) => ({ _id: `guide-${g.slug}`, image: null, ...g })),
+    },
+    null,
+    2,
+  ),
 );
 
 // ---- sanity-seed.ndjson
@@ -84,5 +94,26 @@ for (const m of menus) {
   );
 }
 
+for (const g of guides) {
+  docs.push(
+    strip({
+      _id: `guide-${g.slug}`,
+      _type: "ingredientGuide",
+      title: g.title,
+      slug: { _type: "slug", current: g.slug },
+      summary: g.summary,
+      groups: g.groups.map((grp, gi) => ({
+        _key: key("grp", gi),
+        title: grp.title,
+        rows: grp.rows.map((row, ri) => strip({ _key: key("row", gi, ri), ...row })),
+      })),
+      conversions: g.conversions.map((c, ci) => strip({ _key: key("cv", ci), ...c })),
+      tips: g.tips.map((t, ti) => ({ _key: key("tp", ti), ...t })),
+      relatedRecipes: g.relatedRecipeSlugs.map((s) => ({ _key: key("rr", s), _type: "reference", _ref: `recipe-${s}` })),
+      publishedAt: g.publishedAt,
+    }),
+  );
+}
+
 writeFileSync(new URL("../seed/sanity-seed.ndjson", import.meta.url), docs.map((d) => JSON.stringify(d)).join("\n") + "\n");
-console.log(`seed ok: ${cats.length} categorias, ${recipes.length} receitas, ${menus.length} menus`);
+console.log(`seed ok: ${cats.length} categorias, ${recipes.length} receitas, ${menus.length} menus, ${guides.length} guias`);

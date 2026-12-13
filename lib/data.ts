@@ -1,6 +1,6 @@
 import seed from "@/seed/seed.json";
 import { client } from "./sanity";
-import type { Category, Menu, Recipe } from "./types";
+import type { Category, Guide, Menu, Recipe } from "./types";
 
 // Cache de 60 segundos; o webhook /api/revalidate limpa-a de imediato (etiqueta "content").
 const REVALIDATE = { next: { revalidate: 60, tags: ["content"] } };
@@ -105,4 +105,52 @@ export async function getMenu(slug: string): Promise<Menu | null> {
 
 export function recipesInCategory(recipes: Recipe[], slug: string): Recipe[] {
   return recipes.filter((r) => r.categories.some((c) => c.slug === slug));
+}
+
+// ---------- Guia de ingredientes
+
+const GUIDE_FIELDS = `
+  _id, title, "slug": slug.current, summary, "image": image.asset->url,
+  groups[]{ title, rows[]{ country, name, where, note, status } },
+  conversions[]{ label, value, note, status },
+  tips[]{ text, status },
+  "relatedRecipes": relatedRecipes[]->{ _id, title, "slug": slug.current },
+  publishedAt
+`;
+
+function cleanGuide(g: Guide): Guide {
+  return {
+    ...g,
+    groups: (g.groups ?? []).map((grp) => ({ ...grp, rows: grp.rows ?? [] })),
+    conversions: g.conversions ?? [],
+    tips: g.tips ?? [],
+    relatedRecipes: (g.relatedRecipes ?? []).filter(Boolean),
+  };
+}
+
+export async function getGuides(): Promise<Guide[]> {
+  if (!client) {
+    const recipes = seed.recipes as Recipe[];
+    const guides = (seed.guides as Array<Omit<Guide, "relatedRecipes"> & { relatedRecipeSlugs?: string[] }>).map(
+      ({ relatedRecipeSlugs, ...g }) => ({
+        ...g,
+        relatedRecipes: (relatedRecipeSlugs ?? [])
+          .map((s) => recipes.find((r) => r.slug === s))
+          .filter(Boolean)
+          .map((r) => ({ _id: r!._id, title: r!.title, slug: r!.slug })),
+      }),
+    );
+    return byDateDesc(guides.map(cleanGuide));
+  }
+  const list = await client.fetch<Guide[]>(
+    `*[_type == "ingredientGuide" && defined(slug.current)] | order(publishedAt desc){ ${GUIDE_FIELDS} }`,
+    {},
+    REVALIDATE,
+  );
+  return list.map(cleanGuide);
+}
+
+export async function getGuide(slug: string): Promise<Guide | null> {
+  const all = await getGuides();
+  return all.find((g) => g.slug === slug) ?? null;
 }

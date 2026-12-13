@@ -49,6 +49,38 @@ export type Menu = {
   publishedAt: string;
 };
 
+export type Verification = "testado" | "teorico";
+
+export type GuideRow = {
+  country: string;
+  name: string;
+  where?: string | null;
+  note?: string | null;
+  status: Verification;
+};
+
+export type GuideGroup = { title: string; rows: GuideRow[] };
+export type GuideConversion = { label: string; value: string; note?: string | null; status: Verification };
+export type GuideTip = { text: string; status: Verification };
+
+export type Guide = {
+  _id: string;
+  title: string;
+  slug: string;
+  summary?: string | null;
+  image?: string | null;
+  groups: GuideGroup[];
+  conversions: GuideConversion[];
+  tips: GuideTip[];
+  relatedRecipes: { _id: string; title: string; slug: string }[];
+  publishedAt: string;
+};
+
+export const VERIFICATION_LABEL: Record<Verification, string> = {
+  testado: "Testado por mim",
+  teorico: "Teórico",
+};
+
 export const KIND_LABEL: Record<CategoryKind, string> = {
   ocasiao: "Ocasião",
   prato: "Tipo de prato",

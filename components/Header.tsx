@@ -15,6 +15,7 @@ export default function Header() {
         <nav className="nav" aria-label="Principal">
           <Link href="/receitas">Receitas</Link>
           <Link href="/menus">Menus</Link>
+          <Link href="/guia">Guia</Link>
           <a className="yt" href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer">
             YouTube
           </a>

@@ -1,15 +1,22 @@
 import type { MetadataRoute } from "next";
-import { getCategories, getMenus, getRecipes } from "@/lib/data";
+import { getCategories, getGuides, getMenus, getRecipes } from "@/lib/data";
 import { siteUrl } from "@/lib/format";
 
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [recipes, categories, menus] = await Promise.all([getRecipes(), getCategories(), getMenus()]);
+  const [recipes, categories, menus, guides] = await Promise.all([
+    getRecipes(),
+    getCategories(),
+    getMenus(),
+    getGuides(),
+  ]);
   return [
     { url: siteUrl, changeFrequency: "weekly", priority: 1 },
     { url: `${siteUrl}/receitas`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/menus`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${siteUrl}/guia`, changeFrequency: "weekly", priority: 0.7 },
+    ...guides.map((g) => ({ url: `${siteUrl}/guia/${g.slug}`, lastModified: new Date(g.publishedAt), priority: 0.7 })),
     ...recipes.map((r) => ({
       url: `${siteUrl}/receitas/${r.slug}`,
       lastModified: new Date(r.publishedAt),
