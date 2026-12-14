@@ -26,6 +26,9 @@ export type Recipe = {
   slug: string;
   summary?: string | null;
   image?: string | null;
+  imageAlt?: string | null;
+  seoDescription?: string | null;
+  gallery?: { url: string; alt?: string | null; caption?: string | null }[] | null;
   videoUrl?: string | null;
   servings: number;
   activeTime?: number | null;
@@ -92,7 +95,7 @@ export const KIND_LABEL: Record<CategoryKind, string> = {
 // Só o que o cartão de receita precisa (leve para enviar para o navegador).
 export type RecipeCardData = Pick<
   Recipe,
-  "_id" | "title" | "slug" | "summary" | "image" | "servings" | "activeTime" | "categories" | "publishedAt"
+  "_id" | "title" | "slug" | "summary" | "image" | "imageAlt" | "servings" | "activeTime" | "categories" | "publishedAt"
 >;
 
 export type NavGroup = { title: string; items: { title: string; href: string }[] };

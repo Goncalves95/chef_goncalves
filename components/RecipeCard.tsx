@@ -17,7 +17,7 @@ export default function RecipeCard({ recipe }: { recipe: RecipeCardData }) {
     <Link href={`/receitas/${recipe.slug}`} className="card">
       {recipe.image ? (
         <div className="thumb">
-          <img src={`${recipe.image}?w=720&h=540&fit=crop&auto=format`} alt={recipe.title} loading="lazy" />
+          <img src={`${recipe.image}?w=720&h=540&fit=crop&auto=format`} alt={recipe.imageAlt || recipe.title} loading="lazy" />
           {isNew(recipe.publishedAt) && <span className="badge">Nova</span>}
         </div>
       ) : (

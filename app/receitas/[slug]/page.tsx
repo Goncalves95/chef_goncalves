@@ -27,10 +27,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!recipe) return {};
   return {
     title: recipe.title,
-    description: recipe.summary ?? undefined,
+    description: recipe.seoDescription || recipe.summary || undefined,
     openGraph: {
       title: recipe.title,
-      description: recipe.summary ?? undefined,
+      description: recipe.seoDescription || recipe.summary || undefined,
       type: "article",
       images: [recipe.image ? { url: recipe.image } : { url: "/og.png", width: 2560, height: 1440 }],
     },
@@ -57,7 +57,9 @@ export default async function RecipePage({ params }: Props) {
     "@type": "Recipe",
     name: recipe.title,
     description: recipe.summary ?? undefined,
-    image: [recipe.image ?? `${siteUrl}/og.png`],
+    image: [recipe.image, ...(recipe.gallery ?? []).map((g) => g.url)].filter(Boolean).length
+      ? [recipe.image, ...(recipe.gallery ?? []).map((g) => g.url)].filter(Boolean)
+      : [`${siteUrl}/og.png`],
     author: recipeAuthor(),
     video: videoJsonLd(recipe),
     datePublished: recipe.publishedAt,
@@ -111,7 +113,17 @@ export default async function RecipePage({ params }: Props) {
           </div>
         </header>
 
-        <VideoEmbed url={recipe.videoUrl} title={recipe.title} />
+        {youTubeId(recipe.videoUrl) || !recipe.image ? (
+          <VideoEmbed url={recipe.videoUrl} title={recipe.title} />
+        ) : (
+          <figure className="dish-photo">
+            <img
+              src={`${recipe.image}?w=1400&auto=format`}
+              alt={recipe.imageAlt || `${recipe.title}, receita do Chef Fernando Gonçalves`}
+              loading="lazy"
+            />
+          </figure>
+        )}
 
         <div className="recipe-grid">
           <aside className="panel">
@@ -140,6 +152,19 @@ export default async function RecipePage({ params }: Props) {
             )}
           </section>
         </div>
+        {recipe.gallery && recipe.gallery.length > 0 && (
+          <section className="gallery no-print">
+            <h2>Passo a passo em fotos</h2>
+            <div className="gallery-grid">
+              {recipe.gallery.map((g, i) => (
+                <figure key={i}>
+                  <img src={`${g.url}?w=800&auto=format`} alt={g.alt || `${recipe.title}, foto ${i + 1}`} loading="lazy" />
+                  {g.caption && <figcaption>{g.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
       </article>
 
       {bases.length > 0 && (

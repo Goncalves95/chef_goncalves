@@ -22,7 +22,47 @@ export const recipe = defineType({
       rows: 2,
       description: "Uma frase que aparece no cartão da receita.",
     }),
-    defineField({ name: "image", title: "Foto do prato", type: "image", options: { hotspot: true } }),
+    defineField({
+      name: "image",
+      title: "Foto do prato",
+      type: "image",
+      options: { hotspot: true },
+      description: "A foto principal. Preenche o texto alternativo: é o que o Google lê para perceber a imagem.",
+      fields: [
+        defineField({
+          name: "alt",
+          title: "Texto alternativo (para o Google e leitores de ecrã)",
+          type: "string",
+          description:
+            'Descreve o que se vê, com o nome do prato. Ex.: "Vieiras douradas com manteiga noisette e puré de couve-flor, num prato branco".',
+          validation: (r) => r.max(140).warning("Descreve a foto em 140 caracteres ou menos."),
+        }),
+      ],
+    }),
+    defineField({
+      name: "gallery",
+      title: "Mais fotos (passo a passo, empratamento)",
+      type: "array",
+      description: "Opcional. Cada foto aparece na receita e também conta para o Google Imagens.",
+      of: [
+        {
+          type: "image",
+          options: { hotspot: true },
+          fields: [
+            defineField({ name: "alt", title: "Texto alternativo", type: "string", description: "O que se vê na foto, com o nome do prato.", validation: (r) => r.max(140) }),
+            defineField({ name: "caption", title: "Legenda (opcional)", type: "string", description: "Aparece por baixo da foto." }),
+          ],
+        },
+      ],
+    }),
+    defineField({
+      name: "seoDescription",
+      title: "Descrição para o Google (opcional)",
+      type: "text",
+      rows: 2,
+      description: "Até 155 caracteres, com o nome do prato e uma razão para clicar. Se ficar vazio, usa o resumo.",
+      validation: (r) => r.max(160).warning("Mais de 160 caracteres o Google corta."),
+    }),
     defineField({
       name: "videoUrl",
       title: "Vídeo no YouTube",

@@ -10,7 +10,8 @@ const CATEGORY_FIELDS = `_id, title, "slug": slug.current, kind, order`;
 
 const RECIPE_FIELDS = `
   _id, title, "slug": slug.current, summary,
-  "image": image.asset->url,
+  "image": image.asset->url, "imageAlt": image.alt, seoDescription,
+  "gallery": gallery[]{ "url": asset->url, alt, caption },
   videoUrl, servings, activeTime,
   ingredientGroups[]{ title, items[]{ amount, unit, name, note } },
   steps, plating, tip,
@@ -194,6 +195,7 @@ export function toCard(r: Recipe): RecipeCardData {
     slug: r.slug,
     summary: r.summary,
     image: r.image,
+    imageAlt: r.imageAlt,
     servings: r.servings,
     activeTime: r.activeTime,
     categories: r.categories,
