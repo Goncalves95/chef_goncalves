@@ -4,6 +4,7 @@ import RecipeCard from "@/components/RecipeCard";
 import { getCategories, getMenus, getRecipes, recipesInCategory } from "@/lib/data";
 import { KIND_LABEL, type CategoryKind } from "@/lib/types";
 import { YOUTUBE_CHANNEL } from "@/lib/format";
+import { jsonLdString, websiteJsonLd } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -33,7 +34,7 @@ export default async function Home() {
             </a>
           </div>
           <div className="hero-photo">
-            <img src="/chef.jpg" alt="Chef Gonçalves com uma faca de chef" width={683} height={1024} />
+            <img src="/chef-fernando-goncalves.jpg" alt="Chef Fernando Gonçalves, de farda preta, com uma faca de chef" width={683} height={1024} />
           </div>
         </div>
       </section>
@@ -114,6 +115,8 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(websiteJsonLd()) }} />
     </>
   );
 }

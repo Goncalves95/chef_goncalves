@@ -76,6 +76,41 @@
       "title": "Bases e molhos",
       "kind": "prato",
       "order": 4
+    },
+    {
+      "_id": "category-molhos",
+      "slug": "molhos",
+      "title": "Molhos",
+      "kind": "base",
+      "order": 1
+    },
+    {
+      "_id": "category-massas",
+      "slug": "massas",
+      "title": "Massas",
+      "kind": "base",
+      "order": 2
+    },
+    {
+      "_id": "category-cortes-e-tecnicas",
+      "slug": "cortes-e-tecnicas",
+      "title": "Cortes e técnicas",
+      "kind": "base",
+      "order": 3
+    },
+    {
+      "_id": "category-caldos-e-fundos",
+      "slug": "caldos-e-fundos",
+      "title": "Caldos e fundos",
+      "kind": "base",
+      "order": 4
+    },
+    {
+      "_id": "category-cremes-e-recheios",
+      "slug": "cremes-e-recheios",
+      "title": "Cremes e recheios",
+      "kind": "base",
+      "order": 5
     }
   ],
   "recipes": [
@@ -1204,6 +1239,13 @@
           "title": "Bases e molhos",
           "kind": "prato",
           "order": 4
+        },
+        {
+          "_id": "category-molhos",
+          "slug": "molhos",
+          "title": "Molhos",
+          "kind": "base",
+          "order": 1
         }
       ],
       "publishedAt": "2026-12-13T12:00:00Z",

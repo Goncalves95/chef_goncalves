@@ -8,6 +8,7 @@ import RecipeCard from "@/components/RecipeCard";
 import VideoEmbed from "@/components/VideoEmbed";
 import { getMenus, getRecipe, getRecipes } from "@/lib/data";
 import type { Recipe } from "@/lib/types";
+import { jsonLdString, recipeAuthor, videoJsonLd } from "@/lib/seo";
 import { formatDate, ingredientText, isoDuration, siteUrl, youTubeId } from "@/lib/format";
 
 export const revalidate = 60;
@@ -57,7 +58,8 @@ export default async function RecipePage({ params }: Props) {
     name: recipe.title,
     description: recipe.summary ?? undefined,
     image: [recipe.image ?? `${siteUrl}/og.png`],
-    author: { "@type": "Person", name: "Chef Gonçalves" },
+    author: recipeAuthor(),
+    video: videoJsonLd(recipe),
     datePublished: recipe.publishedAt,
     recipeYield: `${recipe.servings} porções`,
     prepTime: isoDuration(recipe.activeTime),
@@ -180,7 +182,7 @@ export default async function RecipePage({ params }: Props) {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
       />
     </div>
   );

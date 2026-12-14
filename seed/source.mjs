@@ -16,6 +16,11 @@ export const categories = [
   { slug: "marisco", title: "Marisco", kind: "principal", order: 3 },
   { slug: "vegetariano", title: "Vegetariano", kind: "principal", order: 4 },
   { slug: "bases-e-molhos", title: "Bases e molhos", kind: "prato", order: 4 },
+  { slug: "molhos", title: "Molhos", kind: "base", order: 1 },
+  { slug: "massas", title: "Massas", kind: "base", order: 2 },
+  { slug: "cortes-e-tecnicas", title: "Cortes e técnicas", kind: "base", order: 3 },
+  { slug: "caldos-e-fundos", title: "Caldos e fundos", kind: "base", order: 4 },
+  { slug: "cremes-e-recheios", title: "Cremes e recheios", kind: "base", order: 5 },
 ];
 
 export const recipes = [
@@ -365,7 +370,7 @@ export const recipes = [
     summary: "Manteiga dourada com aroma a avelã torrada. A base de molhos para peixe e marisco, massas e pastelaria.",
     servings: 4,
     activeTime: 10,
-    categories: ["bases-e-molhos"],
+    categories: ["bases-e-molhos", "molhos"],
     publishedAt: "2026-12-13T12:00:00Z",
     ingredientGroups: [
       g(null, [

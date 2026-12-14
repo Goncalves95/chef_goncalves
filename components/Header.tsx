@@ -1,7 +1,10 @@
 import Link from "next/link";
+import HeaderNav from "@/components/HeaderNav";
+import { getNavGroups } from "@/lib/data";
 import { YOUTUBE_CHANNEL } from "@/lib/format";
 
-export default function Header() {
+export default async function Header() {
+  const groups = await getNavGroups();
   return (
     <header className="site-header">
       <div className="container">
@@ -12,14 +15,7 @@ export default function Header() {
             <span>Restaurante em Casa</span>
           </div>
         </Link>
-        <nav className="nav" aria-label="Principal">
-          <Link href="/receitas">Receitas</Link>
-          <Link href="/menus">Menus</Link>
-          <Link href="/guia">Guia</Link>
-          <a className="yt" href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer">
-            YouTube
-          </a>
-        </nav>
+        <HeaderNav groups={groups} youtube={YOUTUBE_CHANNEL} />
       </div>
     </header>
   );

@@ -14,6 +14,7 @@ export default function Footer() {
           <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href={TIKTOK} target="_blank" rel="noopener noreferrer">TikTok</a>
           <Link href="/guia">Guia</Link>
+          <Link href="/sobre">Sobre</Link>
           <Link href="/contacto">Contacto</Link>
         </nav>
         <div className="legal">

@@ -24,6 +24,7 @@ export const category = defineType({
           { title: "Ocasião (Natal, Ano Novo…)", value: "ocasiao" },
           { title: "Tipo de prato (Entrada, Sobremesa…)", value: "prato" },
           { title: "Ingrediente principal (Peixe, Carne…)", value: "principal" },
+          { title: "Base ou técnica (Molhos, Massas, Cortes…)", value: "base" },
         ],
       },
       validation: (r) => r.required(),

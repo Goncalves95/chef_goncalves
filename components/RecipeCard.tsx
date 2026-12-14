@@ -1,8 +1,8 @@
 import Link from "next/link";
-import type { Recipe } from "@/lib/types";
+import type { RecipeCardData } from "@/lib/types";
 import { isNew } from "@/lib/format";
 
-export default function RecipeCard({ recipe }: { recipe: Recipe }) {
+export default function RecipeCard({ recipe }: { recipe: RecipeCardData }) {
   const course = recipe.categories.find((c) => c.kind === "prato");
   const occasion = recipe.categories.find((c) => c.kind === "ocasiao");
   const tags = [occasion?.title, course?.title].filter(Boolean).join(" · ");

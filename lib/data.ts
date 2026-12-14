@@ -1,6 +1,6 @@
 import seed from "@/seed/seed.json";
 import { client } from "./sanity";
-import type { Category, Guide, Menu, Recipe } from "./types";
+import type { Category, Guide, Menu, NavGroup, Recipe, RecipeCardData } from "./types";
 import { buildThemes, isThemeKey, type SeasonalThemeDoc } from "./themes";
 
 // Cache de 60 segundos; o webhook /api/revalidate limpa-a de imediato (etiqueta "content").
@@ -176,4 +176,51 @@ export async function getThemes(): Promise<SeasonalThemeDoc[]> {
     custom = [];
   }
   return buildThemes(custom);
+}
+
+// ---------- Menu e categorias
+
+/** Categoria "mãe" das bases; as subcategorias (Molhos, Massas...) têm o tipo "base". */
+export const BASES_SLUG = "bases-e-molhos";
+
+export function isBaseRecipe(r: Recipe): boolean {
+  return r.categories.some((c) => c.slug === BASES_SLUG || c.kind === "base");
+}
+
+export function toCard(r: Recipe): RecipeCardData {
+  return {
+    _id: r._id,
+    title: r.title,
+    slug: r.slug,
+    summary: r.summary,
+    image: r.image,
+    servings: r.servings,
+    activeTime: r.activeTime,
+    categories: r.categories,
+    publishedAt: r.publishedAt,
+  };
+}
+
+// Grupos do menu "Receitas". Só aparecem categorias que já têm receitas.
+export async function getNavGroups(): Promise<NavGroup[]> {
+  try {
+    const [categories, recipes] = await Promise.all([getCategories(), getRecipes()]);
+    const count = (slug: string) => recipesInCategory(recipes, slug).length;
+    const link = (c: Category) => ({ title: c.title, href: `/categoria/${c.slug}` });
+    const of = (kind: Category["kind"], skip?: string) =>
+      categories.filter((c) => c.kind === kind && c.slug !== skip && count(c.slug) > 0).map(link);
+
+    const bases = of("base");
+    if (recipes.some(isBaseRecipe) && categories.some((c) => c.slug === BASES_SLUG)) {
+      bases.unshift({ title: "Todas as bases", href: `/categoria/${BASES_SLUG}` });
+    }
+    return [
+      { title: "Pratos", items: of("prato", BASES_SLUG) },
+      { title: "Bases e técnicas", items: bases },
+      { title: "Ocasiões", items: of("ocasiao") },
+      { title: "Ingredientes", items: of("principal") },
+    ].filter((g) => g.items.length > 0);
+  } catch {
+    return [];
+  }
 }

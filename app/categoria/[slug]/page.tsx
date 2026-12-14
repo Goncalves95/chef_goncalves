@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import RecipeCard from "@/components/RecipeCard";
-import { getCategories, getRecipes, recipesInCategory } from "@/lib/data";
+import RecipeGrid from "@/components/RecipeGrid";
+import { BASES_SLUG, getCategories, getRecipes, isBaseRecipe, recipesInCategory, toCard } from "@/lib/data";
 import { KIND_LABEL } from "@/lib/types";
 
 export const revalidate = 60;
@@ -31,16 +31,32 @@ export default async function CategoryPage({ params }: Props) {
   const category = categories.find((c) => c.slug === slug);
   if (!category) notFound();
 
-  const list = recipesInCategory(recipes, slug);
-  const siblings = categories.filter((c) => c.kind === category.kind);
+  const isBases = category.slug === BASES_SLUG;
+  const inBasesGroup = isBases || category.kind === "base";
+  const list = isBases ? recipes.filter(isBaseRecipe) : recipesInCategory(recipes, slug);
+
+  // Nas bases, os atalhos são as subcategorias (Molhos, Massas...); nas outras, as do mesmo tipo.
+  const siblings = inBasesGroup
+    ? categories.filter(
+        (c) => c.slug === BASES_SLUG || (c.kind === "base" && (c.slug === slug || recipesInCategory(recipes, c.slug).length > 0)),
+      ).sort((x, y) => Number(y.slug === BASES_SLUG) - Number(x.slug === BASES_SLUG))
+    : categories.filter((c) => c.kind === category.kind);
+  const countOf = (s: string) => (s === BASES_SLUG ? recipes.filter(isBaseRecipe).length : recipesInCategory(recipes, s).length);
+  const parent = category.kind === "base" ? categories.find((c) => c.slug === BASES_SLUG) : null;
 
   return (
     <div className="container">
       <div className="page-head">
         <nav className="crumbs" aria-label="Caminho">
           <Link href="/">Início</Link> / <Link href="/receitas">Receitas</Link>
+          {parent && (
+            <>
+              {" "}
+              / <Link href={`/categoria/${parent.slug}`}>{parent.title}</Link>
+            </>
+          )}
         </nav>
-        <p className="kicker">{KIND_LABEL[category.kind]}</p>
+        <p className="kicker">{inBasesGroup ? KIND_LABEL.base : KIND_LABEL[category.kind]}</p>
         <h1>{category.title}</h1>
         <p className="lead">
           {list.length} {list.length === 1 ? "receita" : "receitas"}
@@ -50,16 +66,14 @@ export default async function CategoryPage({ params }: Props) {
       <div className="chips" style={{ margin: "18px 0 30px" }}>
         {siblings.map((c) => (
           <Link key={c._id} href={`/categoria/${c.slug}`} className={`chip${c.slug === slug ? " on" : ""}`}>
-            {c.title} <small>{recipesInCategory(recipes, c.slug).length}</small>
+            {c.slug === BASES_SLUG ? "Todas as bases" : c.title} <small>{countOf(c.slug)}</small>
           </Link>
         ))}
       </div>
 
       {list.length ? (
-        <div className="grid" style={{ marginBottom: 56 }}>
-          {list.map((r) => (
-            <RecipeCard key={r._id} recipe={r} />
-          ))}
+        <div style={{ marginBottom: 56 }}>
+          <RecipeGrid recipes={list.map(toCard)} />
         </div>
       ) : (
         <div className="empty" style={{ marginBottom: 56 }}>

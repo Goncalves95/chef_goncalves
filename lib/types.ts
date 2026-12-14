@@ -1,4 +1,4 @@
-export type CategoryKind = "ocasiao" | "prato" | "principal";
+export type CategoryKind = "ocasiao" | "prato" | "principal" | "base";
 
 export type Category = {
   _id: string;
@@ -86,4 +86,13 @@ export const KIND_LABEL: Record<CategoryKind, string> = {
   ocasiao: "Ocasião",
   prato: "Tipo de prato",
   principal: "Ingrediente principal",
+  base: "Bases e técnicas",
 };
+
+// Só o que o cartão de receita precisa (leve para enviar para o navegador).
+export type RecipeCardData = Pick<
+  Recipe,
+  "_id" | "title" | "slug" | "summary" | "image" | "servings" | "activeTime" | "categories" | "publishedAt"
+>;
+
+export type NavGroup = { title: string; items: { title: string; href: string }[] };

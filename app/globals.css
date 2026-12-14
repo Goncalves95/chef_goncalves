@@ -253,3 +253,61 @@ h1, h2, h3 { font-family: var(--serif); color: #111; margin: 0; line-height: 1.2
 [data-theme="namorados"], [data-theme="namorados-br"] { --red: #c0143c; --red-dark: #9b0f30; --season-bg: #c0143c; --season-fg: #fff; --rose: #fff0f3; }
 [data-theme="pascoa"] { --red: #4f7d27; --red-dark: #3d6220; --season-bg: #e8f1dc; --season-fg: #2f4a17; --rose: #f4f8ee; }
 [data-theme="halloween"] { --red: #c24a00; --red-dark: #9c3b00; --season-bg: #1a1020; --season-fg: #ff9a3c; --rose: #fff4ec; }
+
+/* ---------- menu Receitas (painel) e menu móvel */
+.nav-item { display: flex; align-items: center; gap: 2px; }
+.nav-caret { background: none; border: 0; padding: 6px 4px; margin-left: 0; cursor: pointer; color: inherit; line-height: 0; border-radius: 4px; }
+.nav-caret svg { width: 12px; height: 12px; transition: transform .15s; }
+.nav-caret[aria-expanded="true"] svg { transform: rotate(180deg); }
+.nav-caret:hover { color: var(--red); }
+.mega { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 14px 30px -18px rgba(0,0,0,.28); }
+.mega.open { display: block; }
+.mega::before { content: ""; position: absolute; left: 0; right: 0; top: -18px; height: 18px; }
+.mega-in { max-width: var(--maxw); margin: 0 auto; padding: 26px 20px 18px; }
+.mega-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.mega-col h4 { font-family: var(--sans); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 0 0 10px; }
+.mega-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.mega-col a { display: block; padding: 5px 0; text-decoration: none; font-size: 14.5px; border: 0; font-weight: 500; }
+.mega-col a:hover { color: var(--red); }
+.mega-foot { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.mega-foot a { font-weight: 600; color: var(--red); text-decoration: none; font-size: 14px; border: 0; }
+.nav-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 5px; padding: 0; }
+.nav-toggle span { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; }
+.mnav { display: none; }
+
+/* páginas de receitas */
+.gi { display: contents; }
+.gi[hidden] { display: none; }
+.more { text-align: center; margin: 30px 0 0; }
+.hub-sec { margin: 8px 0 44px; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.sec-head .h2 { margin-bottom: 0; }
+.sec-head a { font-weight: 600; color: var(--red); text-decoration: none; font-size: 14px; }
+.sec-head a:hover { text-decoration: underline; }
+.hub-kinds { grid-template-columns: repeat(2, 1fr); margin: 6px 0 56px; }
+
+@media (max-width: 900px) { .mega-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hub-kinds { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .nav > a:not(.yt), .nav .nav-item { display: none; }
+  .nav-toggle { display: inline-flex; margin-left: 10px; }
+  .mega { display: none !important; }
+  .mnav.open { display: block; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 14px 30px -18px rgba(0,0,0,.28); max-height: calc(100vh - 70px); overflow: auto; padding: 8px 20px 22px; }
+  .mnav h4 { font-family: var(--sans); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 16px 0 4px; }
+  .mnav ul { list-style: none; margin: 0; padding: 0; }
+  .mnav a { display: block; padding: 9px 0; text-decoration: none; font-size: 16px; border: 0; }
+  .mnav .mn-top a { font-weight: 600; }
+  .mnav .mn-top { border-bottom: 1px solid var(--line); padding: 6px 0; }
+  .mnav .mn-top:last-child { border-bottom: 0; }
+}
+@media (max-width: 400px) { .nav .yt { display: none; } }
+@media print { .nav-toggle, .mnav, .mega { display: none !important; } }
+
+/* ---------- página Sobre */
+.about { display: grid; grid-template-columns: 320px 1fr; gap: 44px; align-items: start; margin: 18px 0 64px; }
+.about img { width: 100%; height: auto; border-radius: var(--radius); background: var(--black); }
+.about-text p { max-width: 62ch; margin: 0 0 16px; font-size: 17px; }
+.about-text a { color: var(--red); text-underline-offset: 3px; }
+.about-h { font-size: 22px; margin: 28px 0 12px; padding-left: 12px; border-left: 4px solid var(--red); }
+.about-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.about-links a { color: var(--ink); text-decoration: none; }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 24px; } .about img { max-width: 320px; } }
