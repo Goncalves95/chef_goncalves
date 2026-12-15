@@ -31,6 +31,12 @@ export default function Privacy() {
           Os comentários só aparecem depois de aprovados e podes pedir a remoção do teu pelo formulário de contacto. Se ativarmos a
           proteção anti-robô do Cloudflare (Turnstile), esse serviço verifica o teu navegador ao enviares a avaliação.
         </p>
+        <h2 style={{ fontSize: 22, margin: "26px 0 8px" }}>Links de afiliado</h2>
+        <p>
+          Na página «Recomendados» há links de afiliado (por exemplo, da Amazon). Se comprares através deles, o site pode receber uma
+          comissão, sem custo extra para ti. Os links estão sempre identificados, e as lojas podem colocar cookies quando os abres,
+          segundo as suas próprias políticas. Como Associado da Amazon, ganho com compras qualificadas.
+        </p>
         <h2 style={{ fontSize: 22, margin: "26px 0 8px" }}>Publicidade (Google AdSense)</h2>
         <p>
           Mostramos anúncios do Google AdSense. O Google e os seus parceiros podem usar cookies e identificadores para apresentar anúncios,

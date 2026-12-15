@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/menus`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${siteUrl}/guia`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${siteUrl}/sobre`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${siteUrl}/recomendados`, changeFrequency: "monthly", priority: 0.4 },
     ...guides.map((g) => ({ url: `${siteUrl}/guia/${g.slug}`, lastModified: new Date(g.publishedAt), priority: 0.7 })),
     ...recipes.map((r) => ({
       url: `${siteUrl}/receitas/${r.slug}`,

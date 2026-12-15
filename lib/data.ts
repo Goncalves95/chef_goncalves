@@ -1,5 +1,6 @@
 import seed from "@/seed/seed.json";
 import { client } from "./sanity";
+import type { ProductItem } from "@/components/ProductList";
 import type { Category, Guide, Menu, NavGroup, Recipe, RecipeCardData } from "./types";
 import { buildThemes, isThemeKey, type SeasonalThemeDoc } from "./themes";
 
@@ -146,6 +147,23 @@ function cleanGuide(g: Guide): Guide {
     tips: g.tips ?? [],
     relatedRecipes: (g.relatedRecipes ?? []).filter(Boolean),
   };
+}
+
+export async function getProducts(): Promise<ProductItem[]> {
+  if (!client) return [];
+  try {
+    return await client.fetch<ProductItem[]>(
+      `*[_type == "product" && active != false && defined(title)] | order(order asc, title asc){
+        _id, title, category, why, tested, "image": image.asset->url, "imageAlt": image.alt,
+        links[defined(url)]{ country, store, url }
+      }`,
+      {},
+      REVALIDATE,
+    );
+  } catch (e) {
+    console.error("Falha a ler produtos:", e);
+    return [];
+  }
 }
 
 export async function getGuides(): Promise<Guide[]> {

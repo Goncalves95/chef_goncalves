@@ -346,3 +346,20 @@ h1, h2, h3 { font-family: var(--serif); color: #111; margin: 0; line-height: 1.2
   .dish-photo img { max-height: 62mm; width: auto; max-width: 100%; margin: 0 auto; border-radius: 6px; }
   .meta-row { margin: 6px 0; }
 }
+
+/* ---------- página Recomendados */
+.country-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 14px; }
+.country-pick > span:first-child { font-weight: 600; margin-right: 4px; }
+.country-pick button { font: inherit; padding: 8px 14px; border: 1px solid var(--line, #e7e2da); border-radius: 999px; background: #fff; cursor: pointer; }
+.country-pick button.on { border-color: var(--red); color: var(--red); background: var(--rose, #fff5f5); font-weight: 600; }
+.affiliate-note { font-size: 14px; color: #555; background: #faf8f4; border-radius: 10px; padding: 12px 14px; max-width: 760px; margin: 0 0 8px; }
+.rec-cat { margin: 34px 0; }
+.rec-cat h2 { font-size: 22px; padding-left: 12px; border-left: 5px solid var(--red); margin-bottom: 16px; }
+.rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.rec-card { border: 1px solid var(--line, #e7e2da); border-radius: var(--radius, 14px); overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.rec-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.rec-body { padding: 14px 16px 18px; display: grid; gap: 8px; align-content: start; }
+.rec-body h3 { margin: 0; font-size: 18px; }
+.rec-body p { margin: 0; color: #444; font-size: 15px; }
+.rec-body .btn { justify-self: start; }
+.rec-none { font-size: 14px; color: #777; }
