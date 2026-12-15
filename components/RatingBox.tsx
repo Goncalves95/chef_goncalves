@@ -39,6 +39,8 @@ export default function RatingBox({ slug, initial }: { slug: string; initial: Su
     e.preventDefault();
     if (!stars) { setMessage("Escolhe de 1 a 5 estrelas."); setState("error"); return; }
     const f = new FormData(e.currentTarget);
+    const typed = String(f.get("comment") ?? "").trim();
+    if (typed && typed.length < 5) { setMessage("O comentário é muito curto (mínimo 5 caracteres). Escreve um pouco mais ou deixa-o vazio."); setState("error"); return; }
     setState("sending"); setMessage("");
     try {
       const res = await fetch("/api/avaliacao", {
