@@ -31,6 +31,11 @@ export default function Privacy() {
           Os comentários só aparecem depois de aprovados e podes pedir a remoção do teu pelo formulário de contacto. Se ativarmos a
           proteção anti-robô do Cloudflare (Turnstile), esse serviço verifica o teu navegador ao enviares a avaliação.
         </p>
+        <h2 style={{ fontSize: 22, margin: "26px 0 8px" }}>Estatísticas de visitas</h2>
+        <p>
+          Medimos as visitas com o Vercel Web Analytics, que não usa cookies nem identifica pessoas: conta páginas vistas, país, tipo de
+          dispositivo e de onde vem a visita, de forma agregada, para percebermos que receitas interessam mais.
+        </p>
         <h2 style={{ fontSize: 22, margin: "26px 0 8px" }}>Links de afiliado</h2>
         <p>
           Na página «Recomendados» há links de afiliado (por exemplo, da Amazon). Se comprares através deles, o site pode receber uma
