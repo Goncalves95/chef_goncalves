@@ -53,7 +53,13 @@ export default function RatingBox({ slug, initial }: { slug: string; initial: Su
       if (j.ok) {
         try { localStorage.setItem(`voted:${slug}`, "1"); } catch {}
         if (j.summary) setSummary(j.summary);
-        setMessage(j.pending ? "Obrigado! A avaliação já conta e o comentário aparece depois de aprovado." : "Obrigado pela tua avaliação!");
+        setMessage(
+          j.commentFailed
+            ? "A tua nota ficou guardada, obrigado! Mas não conseguimos guardar o comentário agora."
+            : j.pending
+              ? "Obrigado! A avaliação já conta e o comentário aparece depois de aprovado."
+              : "Obrigado pela tua avaliação!",
+        );
         setState("done");
       } else if (j.already) {
         try { localStorage.setItem(`voted:${slug}`, "1"); } catch {}

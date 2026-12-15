@@ -74,7 +74,12 @@ export async function POST(req: NextRequest) {
     // comentário opcional: fica por aprovar no Sanity
     const text = clean(body.comment, 1200);
     let pending = false;
+    let commentFailed = false;
     const token = strip(process.env.SANITY_WRITE_TOKEN);
+    if (text.length >= 5 && !(token && projectId)) {
+      commentFailed = true;
+      console.error("Comentário não guardado: falta SANITY_WRITE_TOKEN ou NEXT_PUBLIC_SANITY_PROJECT_ID neste deploy.", { token: Boolean(token), projectId: Boolean(projectId) });
+    }
     if (text.length >= 5 && token && projectId) {
       const name = clean(body.name, 60) || "Visitante";
       try {
@@ -96,10 +101,11 @@ export async function POST(req: NextRequest) {
           }).catch(() => undefined);
         }
       } catch (e) {
-        console.error("Falha a guardar o comentário:", e);
+        commentFailed = true;
+        console.error("Falha a guardar o comentário:", e instanceof Error ? e.message : e);
       }
     }
-    return json({ ok: true, summary, pending });
+    return json({ ok: true, summary, pending, commentFailed });
   } catch (e) {
     console.error("Falha na avaliação:", e);
     return json({ ok: false, error: "Não foi possível guardar agora. Tenta mais tarde." }, 502);
