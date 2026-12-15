@@ -376,3 +376,16 @@ body > main { flex: 1 0 auto; }
 .site-footer { flex-shrink: 0; margin-top: 40px; }
 .site-footer .legal { flex-basis: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; text-align: left; border-top: 1px solid #262626; padding-top: 16px; margin-top: 4px; }
 .site-footer .legal a { margin: 0; }
+
+/* ---------- rodapé: marca ao centro, páginas, ícones das redes e linha legal */
+.site-footer .container.foot { flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px; padding-top: 38px; }
+.site-footer .foot-brand { color: #cfcfcf; }
+.site-footer .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
+.site-footer .foot-links a { border-bottom: 2px solid transparent; }
+.site-footer .foot-links a:hover { border-bottom-color: var(--red); }
+.site-footer .social-icons { display: flex; justify-content: center; gap: 14px; }
+.site-footer .social-icons a { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #3a3a3a; color: #fff; transition: background .15s, border-color .15s, transform .15s; }
+.site-footer .social-icons a:hover { background: var(--red); border-color: var(--red); transform: translateY(-2px); }
+.site-footer .social-icons a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.site-footer .legal { width: 100%; justify-content: space-between; text-align: left; }
+@media (max-width: 600px) { .site-footer .legal { flex-direction: column; gap: 6px; text-align: center; align-items: center; } }
