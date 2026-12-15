@@ -12,7 +12,7 @@ const RECIPE_FIELDS = `
   _id, title, "slug": slug.current, summary,
   "image": image.asset->url, "imageAlt": image.alt, seoDescription,
   "gallery": gallery[]{ "url": asset->url, alt, caption },
-  videoUrl, servings, activeTime,
+  videoUrl, servings, activeTime, cookTime, cuisine,
   ingredientGroups[]{ title, items[]{ amount, unit, name, note } },
   steps, plating, tip,
   "categories": categories[]->{ ${CATEGORY_FIELDS} },
@@ -57,6 +57,22 @@ export async function getRecipes(): Promise<Recipe[]> {
     REVALIDATE,
   );
   return list.map(clean);
+}
+
+export type PublicComment = { name: string; text: string; stars?: number | null; createdAt: string };
+
+export async function getApprovedComments(slug: string): Promise<PublicComment[]> {
+  if (!client) return [];
+  try {
+    return await client.fetch<PublicComment[]>(
+      `*[_type == "comment" && approved == true && recipeSlug == $slug] | order(createdAt desc)[0...30]{ name, text, stars, createdAt }`,
+      { slug },
+      REVALIDATE,
+    );
+  } catch (e) {
+    console.error("Falha a ler comentários:", e);
+    return [];
+  }
 }
 
 export async function getRecipe(slug: string): Promise<Recipe | null> {

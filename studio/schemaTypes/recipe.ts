@@ -56,6 +56,19 @@ export const recipe = defineType({
       ],
     }),
     defineField({
+      name: "cookTime",
+      title: "Tempo de cozedura (minutos)",
+      type: "number",
+      description: "Tempo no forno/fogão sem mexeres. Opcional, ajuda o Google.",
+      validation: (r) => r.min(0).max(1440),
+    }),
+    defineField({
+      name: "cuisine",
+      title: "Cozinha",
+      type: "string",
+      description: "Ex.: Portuguesa, Francesa, Italiana, Brasileira, Internacional. Opcional.",
+    }),
+    defineField({
       name: "seoDescription",
       title: "Descrição para o Google (opcional)",
       type: "text",

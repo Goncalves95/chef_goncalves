@@ -23,6 +23,14 @@ export default function Privacy() {
           Se usares o formulário, o nome, o email e a mensagem são enviados por email (através do serviço Resend) só para te podermos responder.
           Não os usamos para mais nada.
         </p>
+        <h2 style={{ fontSize: 22, margin: "26px 0 8px" }}>Avaliações e comentários</h2>
+        <p>
+          Podes dar uma nota de 1 a 5 estrelas a cada receita e, se quiseres, deixar um comentário e um nome (não pedimos conta nem email).
+          A nota é guardada de forma agregada. Para evitar votos repetidos e spam, guardamos durante 30 dias uma versão cifrada
+          (irreversível) da tua rede, nunca o endereço IP em claro, e um pequeno registo no teu navegador a indicar que já votaste.
+          Os comentários só aparecem depois de aprovados e podes pedir a remoção do teu pelo formulário de contacto. Se ativarmos a
+          proteção anti-robô do Cloudflare (Turnstile), esse serviço verifica o teu navegador ao enviares a avaliação.
+        </p>
         <h2 style={{ fontSize: 22, margin: "26px 0 8px" }}>Publicidade (Google AdSense)</h2>
         <p>
           Mostramos anúncios do Google AdSense. O Google e os seus parceiros podem usar cookies e identificadores para apresentar anúncios,

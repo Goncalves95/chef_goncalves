@@ -28,12 +28,27 @@ export function personJsonLd() {
 export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: SITE_NAME,
-    alternateName: "Chef Gonçalves",
-    url: siteUrl,
-    inLanguage: "pt-PT",
-    publisher: { "@id": PERSON_ID },
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        name: SITE_NAME,
+        alternateName: "Chef Gonçalves",
+        url: siteUrl,
+        inLanguage: "pt-PT",
+        publisher: { "@id": `${siteUrl}/#organization` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${siteUrl}/#organization`,
+        name: "Chef Gonçalves",
+        alternateName: SITE_NAME,
+        url: siteUrl,
+        logo: { "@type": "ImageObject", url: `${siteUrl}/logo.png`, width: 300, height: 300 },
+        founder: { "@id": PERSON_ID },
+        sameAs,
+      },
+    ],
   };
 }
 

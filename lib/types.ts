@@ -32,6 +32,8 @@ export type Recipe = {
   videoUrl?: string | null;
   servings: number;
   activeTime?: number | null;
+  cookTime?: number | null;
+  cuisine?: string | null;
   ingredientGroups: IngredientGroup[];
   steps: string[];
   plating?: string | null;

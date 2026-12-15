@@ -319,3 +319,22 @@ h1, h2, h3 { font-family: var(--serif); color: #111; margin: 0; line-height: 1.2
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .gallery-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); display: block; }
 .gallery-grid figcaption { font-size: 14px; color: var(--muted, #555); margin-top: 6px; }
+
+/* ---------- avaliações */
+.reviews { margin: 44px 0 8px; padding-top: 28px; border-top: 1px solid var(--line, #e7e2da); max-width: 720px; }
+.rating-sum { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 16px; }
+.stars span { color: #d9d4cb; } .stars span.on { color: #e8a317; } .stars span.half { color: #efc25e; }
+.rating-form { display: grid; gap: 10px; }
+.rating-form input:not(.hp), .rating-form textarea { font: inherit; padding: 10px 12px; border: 1px solid #d8d2c8; border-radius: 10px; background: #fff; width: 100%; }
+.rating-form .hp { position: absolute; left: -9999px; height: 0; width: 0; opacity: 0; }
+.rating-form .btn { justify-self: start; }
+.rating-q { margin: 0; font-weight: 600; }
+.rating-pick { display: flex; gap: 2px; }
+.rating-pick button { background: none; border: 0; padding: 0 2px; font-size: 38px; line-height: 1; color: #d9d4cb; cursor: pointer; }
+.rating-pick button.on { color: #e8a317; }
+.rating-pick button:focus-visible { outline: 2px solid var(--red, #c8161d); border-radius: 6px; }
+.rating-msg { margin: 0; font-weight: 600; } .rating-err { color: var(--red, #c8161d); margin: 0; }
+.comments { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 18px; }
+.comments li { padding: 14px 16px; background: #faf8f4; border-radius: 12px; }
+.comments li b { margin-right: 8px; } .comments .c-stars { color: #e8a317; margin-right: 8px; }
+.comments time { color: #777; font-size: 14px; } .comments p { margin: 6px 0 0; white-space: pre-line; }

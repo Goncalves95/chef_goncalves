@@ -1,7 +1,8 @@
 import { category } from "./category";
+import { comment } from "./comment";
 import { ingredientGuide } from "./ingredientGuide";
 import { menu } from "./menu";
 import { recipe } from "./recipe";
 import { seasonalTheme } from "./seasonalTheme";
 
-export const schemaTypes = [recipe, menu, category, ingredientGuide, seasonalTheme];
+export const schemaTypes = [recipe, menu, category, ingredientGuide, seasonalTheme, comment];

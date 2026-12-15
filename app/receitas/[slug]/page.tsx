@@ -6,12 +6,21 @@ import Ingredients from "@/components/Ingredients";
 import PrintButton from "@/components/PrintButton";
 import RecipeCard from "@/components/RecipeCard";
 import VideoEmbed from "@/components/VideoEmbed";
-import { getMenus, getRecipe, getRecipes } from "@/lib/data";
+import RatingBox from "@/components/RatingBox";
+import { getApprovedComments, getMenus, getRecipe, getRecipes } from "@/lib/data";
+import { hasRedis } from "@/lib/redis";
+import { getRating, MIN_VOTES } from "@/lib/ratings";
 import type { Recipe } from "@/lib/types";
 import { jsonLdString, recipeAuthor, videoJsonLd } from "@/lib/seo";
 import { formatDate, ingredientText, isoDuration, siteUrl, youTubeId } from "@/lib/format";
 
 export const revalidate = 60;
+
+// Título curto do passo (primeira frase) para os dados estruturados da Google.
+function stepName(text: string): string {
+  const first = text.split(/(?<=[.!?])\s/)[0].trim();
+  return first.length <= 80 ? first : first.slice(0, 77).trimEnd() + "…";
+}
 export const dynamicParams = true;
 
 type Props = { params: Promise<{ slug: string }> };
@@ -39,7 +48,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function RecipePage({ params }: Props) {
   const { slug } = await params;
-  const [recipe, all, menus] = await Promise.all([getRecipe(slug), getRecipes(), getMenus()]);
+  const [recipe, all, menus, rating, comments] = await Promise.all([
+    getRecipe(slug),
+    getRecipes(),
+    getMenus(),
+    getRating(slug),
+    getApprovedComments(slug),
+  ]);
   if (!recipe) notFound();
 
   const occasion = recipe.categories.find((c) => c.kind === "ocasiao");
@@ -65,10 +80,21 @@ export default async function RecipePage({ params }: Props) {
     datePublished: recipe.publishedAt,
     recipeYield: `${recipe.servings} porções`,
     prepTime: isoDuration(recipe.activeTime),
+    cookTime: isoDuration(recipe.cookTime),
+    recipeCuisine: recipe.cuisine || undefined,
+    aggregateRating:
+      rating && rating.count >= MIN_VOTES
+        ? { "@type": "AggregateRating", ratingValue: Number(rating.average.toFixed(1)), ratingCount: rating.count, bestRating: 5, worstRating: 1 }
+        : undefined,
     recipeCategory: course?.title,
     keywords: recipe.categories.map((c) => c.title).join(", "),
     recipeIngredient: recipe.ingredientGroups.flatMap((g) => g.items.map((it) => ingredientText(it))),
-    recipeInstructions: recipe.steps.map((text) => ({ "@type": "HowToStep", text })),
+    recipeInstructions: recipe.steps.map((text, i) => ({
+      "@type": "HowToStep",
+      name: stepName(text),
+      text,
+      url: `${siteUrl}/receitas/${recipe.slug}#passo-${i + 1}`,
+    })),
   };
 
   return (
@@ -135,7 +161,7 @@ export default async function RecipePage({ params }: Props) {
             <h2>Modo de confeção</h2>
             <ol className="steps">
               {recipe.steps.map((step, i) => (
-                <li key={i}>{step}</li>
+                <li key={i} id={`passo-${i + 1}`}>{step}</li>
               ))}
             </ol>
             {recipe.plating && (
@@ -163,6 +189,25 @@ export default async function RecipePage({ params }: Props) {
                 </figure>
               ))}
             </div>
+          </section>
+        )}
+
+        {(hasRedis || comments.length > 0) && (
+          <section className="reviews no-print" id="avaliacoes">
+            <h2>Avaliações</h2>
+            {hasRedis && <RatingBox slug={recipe.slug} initial={rating} />}
+            {comments.length > 0 && (
+              <ul className="comments">
+                {comments.map((c, i) => (
+                  <li key={i}>
+                    <b>{c.name}</b>
+                    {c.stars ? <span className="c-stars" aria-label={`${c.stars} estrelas`}>{"★".repeat(c.stars)}</span> : null}
+                    <time dateTime={c.createdAt}>{formatDate(c.createdAt)}</time>
+                    <p>{c.text}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
         )}
       </article>
