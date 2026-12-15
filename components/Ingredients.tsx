@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useServings } from "./ServingsContext";
 import type { IngredientGroup } from "@/lib/types";
 import { ingredientText } from "@/lib/format";
 
@@ -11,7 +11,7 @@ export default function Ingredients({
   groups: IngredientGroup[];
   baseServings: number;
 }) {
-  const [servings, setServings] = useState(baseServings);
+  const { servings, setServings } = useServings();
   const factor = servings / baseServings;
   const changed = servings !== baseServings;
 

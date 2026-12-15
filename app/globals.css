@@ -338,3 +338,11 @@ h1, h2, h3 { font-family: var(--serif); color: #111; margin: 0; line-height: 1.2
 .comments li { padding: 14px 16px; background: #faf8f4; border-radius: 12px; }
 .comments li b { margin-right: 8px; } .comments .c-stars { color: #e8a317; margin-right: 8px; }
 .comments time { color: #777; font-size: 14px; } .comments p { margin: 6px 0 0; white-space: pre-line; }
+
+/* ---------- impressão / PDF: foto mais pequena e porções claras */
+.orig { font-style: normal; color: #777; font-weight: 400; font-size: .92em; }
+@media print {
+  .dish-photo { margin: 8px 0 4px; }
+  .dish-photo img { max-height: 62mm; width: auto; max-width: 100%; margin: 0 auto; border-radius: 6px; }
+  .meta-row { margin: 6px 0; }
+}

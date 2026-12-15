@@ -7,6 +7,7 @@ import PrintButton from "@/components/PrintButton";
 import RecipeCard from "@/components/RecipeCard";
 import VideoEmbed from "@/components/VideoEmbed";
 import RatingBox from "@/components/RatingBox";
+import { ServingsLabel, ServingsProvider } from "@/components/ServingsContext";
 import { getApprovedComments, getMenus, getRecipe, getRecipes } from "@/lib/data";
 import { hasRedis } from "@/lib/redis";
 import { getRating, MIN_VOTES } from "@/lib/ratings";
@@ -99,6 +100,7 @@ export default async function RecipePage({ params }: Props) {
 
   return (
     <div className="container">
+      <ServingsProvider base={recipe.servings}>
       <article>
         <header className="page-head">
           <nav className="crumbs no-print" aria-label="Caminho">
@@ -114,9 +116,7 @@ export default async function RecipePage({ params }: Props) {
           <h1>{recipe.title}</h1>
           {recipe.summary && <p className="lead">{recipe.summary}</p>}
           <div className="meta-row">
-            <span>
-              <b>{recipe.servings}</b> {recipe.servings === 1 ? "porção" : "porções"}
-            </span>
+            <ServingsLabel />
             {recipe.activeTime ? (
               <span>
                 <b>{recipe.activeTime} min</b> de trabalho
@@ -211,6 +211,7 @@ export default async function RecipePage({ params }: Props) {
           </section>
         )}
       </article>
+      </ServingsProvider>
 
       {bases.length > 0 && (
         <section className="no-print" style={{ marginBottom: 40 }}>
