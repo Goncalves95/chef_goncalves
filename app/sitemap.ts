@@ -18,6 +18,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/guia`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${siteUrl}/sobre`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteUrl}/recomendados`, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${siteUrl}/termos`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${siteUrl}/aviso-legal`, changeFrequency: "yearly", priority: 0.2 },
     ...guides.map((g) => ({ url: `${siteUrl}/guia/${g.slug}`, lastModified: new Date(g.publishedAt), priority: 0.7 })),
     ...recipes.map((r) => ({
       url: `${siteUrl}/receitas/${r.slug}`,

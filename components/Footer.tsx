@@ -19,7 +19,7 @@ export default function Footer() {
           <Link href="/contacto">Contacto</Link>
         </nav>
         <div className="legal">
-          <span>© {new Date().getFullYear()} Chef Gonçalves · <Link href="/privacidade">Privacidade</Link></span>
+          <span>© {new Date().getFullYear()} Chef Gonçalves · <Link href="/privacidade">Privacidade</Link> · <Link href="/termos">Termos</Link> · <Link href="/aviso-legal">Aviso legal</Link></span>
           <span>
             Site criado pela{" "}
             {RAIGON_URL ? (

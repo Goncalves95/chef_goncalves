@@ -55,6 +55,13 @@ export default function Privacy() {
           Os vídeos são incorporados com o modo de privacidade reforçado (youtube-nocookie.com). O YouTube só pode guardar dados quando
           carregas no vídeo.
         </p>
+        <h2 style={{ fontSize: 22, margin: "26px 0 8px" }}>Serviços que usamos</h2>
+        <p>
+          Para o site funcionar, usamos fornecedores que tratam dados por nossa conta: Vercel (alojamento e estatísticas sem cookies),
+          Sanity (conteúdo e comentários), Upstash (contagem das avaliações), Resend (envio das mensagens do formulário de contacto),
+          Cloudflare (proteção anti-robô, se estiver ativa), YouTube (vídeos) e Google (anúncios, quando ativos). Alguns têm servidores
+          fora da Suíça e da União Europeia, por exemplo nos Estados Unidos, e trabalham com as garantias legais adequadas.
+        </p>
         <h2 style={{ fontSize: 22, margin: "26px 0 8px" }}>Os teus direitos</h2>
         <p>
           Podes pedir acesso, correção ou eliminação dos teus dados, nos termos da lei suíça de proteção de dados (nLPD) e do RGPD, através do

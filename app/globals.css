@@ -363,3 +363,16 @@ h1, h2, h3 { font-family: var(--serif); color: #111; margin: 0; line-height: 1.2
 .rec-body p { margin: 0; color: #444; font-size: 15px; }
 .rec-body .btn { justify-self: start; }
 .rec-none { font-size: 14px; color: #777; }
+
+/* ---------- páginas legais */
+.legal-page { max-width: 720px; margin: 20px 0 60px; }
+.legal-page h2 { font-size: 22px; margin: 28px 0 8px; }
+.legal-page ul { padding-left: 20px; display: grid; gap: 8px; }
+.legal-page a { color: var(--red); text-underline-offset: 3px; }
+
+/* ---------- rodapé sempre no fundo, mesmo em páginas curtas */
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; }
+.site-footer { flex-shrink: 0; margin-top: 40px; }
+.site-footer .legal { flex-basis: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; text-align: left; border-top: 1px solid #262626; padding-top: 16px; margin-top: 4px; }
+.site-footer .legal a { margin: 0; }
