@@ -446,3 +446,35 @@ body > main { flex: 1 0 auto; }
 .gc-go { margin-top: auto; padding-top: 16px; color: var(--red); font-weight: 600; font-size: 14px; }
 @media (max-width: 700px) { .guide-cards { grid-template-columns: 1fr; gap: 20px; } .gc-body { padding: 18px 18px 20px; } }
 .gc-thumb.ph { aspect-ratio: 21 / 9; }
+
+/* home: o que te apetece cozinhar */
+.cat-label { margin: 34px 0 12px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); font-weight: 600; }
+.occ-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+.occ-tile { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #111; text-decoration: none; color: #fff; }
+.occ-tile > img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
+.occ-tile:hover > img { transform: scale(1.04); }
+.occ-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 35%, #3a0b0e, #0b0b0b); }
+.occ-ph img { width: 56px; height: 56px; object-fit: contain; margin-bottom: 26px; }
+.occ-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.05) 62%); }
+.occ-text { position: absolute; left: 18px; right: 18px; bottom: 14px; z-index: 1; display: grid; gap: 2px; }
+.occ-text b { font-family: var(--serif); font-size: 24px; font-weight: 500; line-height: 1.15; }
+.occ-text small { font-size: 13px; opacity: .85; }
+.course-line { display: flex; flex-wrap: wrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.course-line a { flex: 1 1 160px; text-align: center; padding: 18px 12px; font-family: var(--serif); font-size: 22px; color: var(--ink); text-decoration: none; border-left: 1px solid var(--line); }
+.course-line a:first-child { border-left: 0; }
+.course-line a:hover { color: var(--red); background: var(--warm); }
+@media (max-width: 700px) {
+  .occ-tiles { grid-template-columns: 1fr; gap: 14px; }
+  .occ-tile { aspect-ratio: 16 / 8; }
+  .course-line a { flex-basis: 50%; font-size: 19px; padding: 14px 8px; border-left: 0; border-top: 1px solid var(--line); }
+  .course-line a:nth-child(-n+2) { border-top: 0; }
+  .course-line a:nth-child(even) { border-left: 1px solid var(--line); }
+}
+
+/* ocasiões: uma só linha, com deslize lateral quando houver mais de três */
+.occ-tiles { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; -webkit-overflow-scrolling: touch; }
+.occ-tile { flex: 0 0 calc((100% - 36px) / 3); scroll-snap-align: start; }
+@media (max-width: 700px) {
+  .occ-tiles { gap: 12px; }
+  .occ-tile { flex-basis: 78%; aspect-ratio: 16 / 10; }
+}
