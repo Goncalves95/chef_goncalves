@@ -1070,6 +1070,181 @@
       "relatedSlugs": []
     },
     {
+      "_id": "recipe-frango-katsu-salada-de-pepino-sunomono",
+      "slug": "frango-katsu-salada-de-pepino-sunomono",
+      "title": "Frango katsu com salada de pepino sunomono e sésamo",
+      "summary": "Escalope de frango estaladiço em panko sobre salada de pepino em vinagre de arroz e sésamo, com molho cremoso picante.",
+      "servings": 4,
+      "activeTime": 45,
+      "cookTime": 10,
+      "cuisine": "Japonesa",
+      "seoDescription": "Frango katsu crocante em panko com salada de pepino sunomono em vinagre de arroz e sésamo, e molho cremoso picante. Receita japonesa passo a passo.",
+      "categories": [
+        {
+          "_id": "category-prato-principal",
+          "slug": "prato-principal",
+          "title": "Prato principal",
+          "kind": "prato",
+          "order": 2
+        },
+        {
+          "_id": "category-carne",
+          "slug": "carne",
+          "title": "Carne",
+          "kind": "principal",
+          "order": 2
+        }
+      ],
+      "publishedAt": "2026-12-19T12:30:00Z",
+      "ingredientGroups": [
+        {
+          "title": "Salada de pepino (sunomono)",
+          "items": [
+            {
+              "amount": 2,
+              "unit": null,
+              "name": "pepinos",
+              "note": "cerca de 600 g; de preferência japoneses ou sem sementes"
+            },
+            {
+              "amount": 8,
+              "unit": "g",
+              "name": "sal fino",
+              "note": "para desidratar o pepino"
+            },
+            {
+              "amount": 3,
+              "unit": "c. de sopa",
+              "name": "vinagre de arroz"
+            },
+            {
+              "amount": 1,
+              "unit": "c. de sopa",
+              "name": "açúcar"
+            },
+            {
+              "amount": 1,
+              "unit": "c. de sopa",
+              "name": "molho de soja"
+            },
+            {
+              "amount": 1,
+              "unit": "c. de sopa",
+              "name": "óleo de sésamo torrado"
+            },
+            {
+              "amount": 2,
+              "unit": "c. de sopa",
+              "name": "sésamo branco e preto",
+              "note": "torrado"
+            }
+          ]
+        },
+        {
+          "title": "Frango katsu",
+          "items": [
+            {
+              "amount": 2,
+              "unit": null,
+              "name": "peitos de frango",
+              "note": "cerca de 500 g no total"
+            },
+            {
+              "amount": null,
+              "unit": null,
+              "name": "Sal e pimenta"
+            },
+            {
+              "amount": 3,
+              "unit": "c. de sopa",
+              "name": "farinha de trigo"
+            },
+            {
+              "amount": 2,
+              "unit": null,
+              "name": "ovos",
+              "note": "batidos"
+            },
+            {
+              "amount": 100,
+              "unit": "g",
+              "name": "panko",
+              "note": "pão ralado japonês"
+            },
+            {
+              "amount": null,
+              "unit": null,
+              "name": "Óleo neutro",
+              "note": "para fritar, cerca de 300 ml"
+            }
+          ]
+        },
+        {
+          "title": "Molho cremoso picante",
+          "items": [
+            {
+              "amount": 4,
+              "unit": "c. de sopa",
+              "name": "maionese",
+              "note": "de preferência japonesa"
+            },
+            {
+              "amount": 1,
+              "unit": "c. de sopa",
+              "name": "sriracha",
+              "note": "ajusta ao gosto"
+            },
+            {
+              "amount": 1,
+              "unit": "c. de chá",
+              "name": "sumo de lima"
+            },
+            {
+              "amount": 1,
+              "unit": "c. de chá",
+              "name": "molho de soja"
+            },
+            {
+              "amount": 1,
+              "unit": "c. de sopa",
+              "name": "água"
+            }
+          ]
+        },
+        {
+          "title": "Para finalizar",
+          "items": [
+            {
+              "amount": 1,
+              "unit": null,
+              "name": "cebola nova",
+              "note": "só a parte verde, em rodelas finas"
+            },
+            {
+              "amount": 1,
+              "unit": "c. de sopa",
+              "name": "sésamo branco e preto"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Pepino: corta em rodelas de 2 mm, com uma mandolina ou uma faca bem afiada. Mistura com o sal e deixa 20 minutos numa peneira, para o sal extrair a água.",
+        "Pepino: espreme as rodelas com as mãos ou num pano limpo, até saírem toda a água. Não enxagues, para manter o tempero.",
+        "Sésamo: torra numa frigideira seca em lume médio 2 minutos, a abanar, até cheirar a torrado. Passa logo para uma taça.",
+        "Molho goma-zu: dissolve o açúcar no vinagre e no molho de soja, junta o óleo de sésamo e 2 colheres de sopa de sésamo. Mistura com o pepino espremido e deixa marinar no frigorífico, no mínimo 10 minutos.",
+        "Frango: corta cada peito ao meio na horizontal, em dois bifes. Bate entre duas películas até ficarem com 1 cm, para cozerem por igual. Tempera com sal e pimenta.",
+        "Panar: passa cada escalope por farinha, tirando o excesso, depois por ovo e por fim por panko, pressionando bem para aderir.",
+        "Frango: aquece 1,5 cm de óleo a 170 °C. Frita os escalopes 3 a 4 minutos de cada lado, até ficarem dourados e estaladiços e com 74 °C no centro. Escorre numa grelha, não em papel, para o panko não amolecer.",
+        "Molho: mistura a maionese, a sriracha, a lima, o molho de soja e a água, até ficar um creme liso e fluido."
+      ],
+      "plating": "Numa taça funda e branca, faz uma poça de molho cremoso e coloca a salada de pepino por cima, bem escorrida. Corta o frango katsu em tiras de 2 cm e apoia-as por cima, em pé. Finaliza com sésamo e cebola nova e serve com pauzinhos.",
+      "tip": "O pepino bem espremido é o que o mantém estaladiço e evita que a salada fique aguada. Corta e salga-o até 2 horas antes, mas só o temperas 10 minutos antes de servir. O katsu come-se logo a sair do óleo.",
+      "image": null,
+      "videoUrl": null,
+      "relatedSlugs": []
+    },
+    {
       "_id": "recipe-burrata-coracoes-de-beterraba",
       "slug": "burrata-coracoes-de-beterraba",
       "title": "Burrata com corações de beterraba, mel e avelãs",
