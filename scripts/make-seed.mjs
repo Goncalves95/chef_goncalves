@@ -107,6 +107,7 @@ for (const g of guides) {
       title: g.title,
       slug: { _type: "slug", current: g.slug },
       summary: g.summary,
+      seoDescription: g.seoDescription,
       groups: g.groups.map((grp, gi) => ({
         _key: key("grp", gi),
         title: grp.title,

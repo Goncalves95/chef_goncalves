@@ -74,7 +74,9 @@ export type Guide = {
   title: string;
   slug: string;
   summary?: string | null;
+  seoDescription?: string | null;
   image?: string | null;
+  imageAlt?: string | null;
   groups: GuideGroup[];
   conversions: GuideConversion[];
   tips: GuideTip[];

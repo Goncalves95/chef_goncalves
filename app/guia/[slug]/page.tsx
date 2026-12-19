@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Pin from "@/components/Pin";
 import { getGuide, getGuides } from "@/lib/data";
 import { formatDate } from "@/lib/format";
+import { guideJsonLd, jsonLdString } from "@/lib/seo";
 
 export const revalidate = 60;
 export const dynamicParams = true;
@@ -19,7 +20,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const guide = await getGuide(slug);
   if (!guide) return {};
-  return { title: guide.title, description: guide.summary ?? undefined };
+  const description = guide.seoDescription || guide.summary || undefined;
+  return {
+    title: guide.title,
+    description,
+    alternates: { canonical: `/guia/${guide.slug}` },
+    openGraph: {
+      title: guide.title,
+      description,
+      type: "article",
+      images: [guide.image ? { url: guide.image } : { url: "/og.png", width: 2560, height: 1440 }],
+    },
+  };
 }
 
 export default async function GuidePage({ params }: Props) {
@@ -46,6 +58,14 @@ export default async function GuidePage({ params }: Props) {
           <span>Atualizado a {formatDate(guide.publishedAt)}</span>
         </div>
       </header>
+
+      {guide.image && (
+        <figure className="dish-photo guide-photo">
+          <img src={`${guide.image}?w=1400&auto=format`} alt={guide.imageAlt || guide.title} loading="lazy" />
+        </figure>
+      )}
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(guideJsonLd(guide)) }} />
 
       <div className="guide-body">
         {guide.groups.map((group, gi) => (

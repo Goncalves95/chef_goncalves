@@ -391,3 +391,7 @@ body > main { flex: 1 0 auto; }
 @media (max-width: 600px) { .site-footer .legal { flex-direction: column; gap: 6px; text-align: center; align-items: center; } }
 
 .site-footer .legal a { white-space: nowrap; }
+
+/* guia: foto no topo */
+.guide-photo { margin: 6px 0 18px; }
+.guide-photo img { max-height: 420px; }

@@ -131,7 +131,7 @@ export function recipesInCategory(recipes: Recipe[], slug: string): Recipe[] {
 // ---------- Guia de ingredientes
 
 const GUIDE_FIELDS = `
-  _id, title, "slug": slug.current, summary, "image": image.asset->url,
+  _id, title, "slug": slug.current, summary, seoDescription, "image": image.asset->url, "imageAlt": image.alt,
   groups[]{ title, rows[]{ country, name, where, note, status } },
   conversions[]{ label, value, note, status },
   tips[]{ text, status },

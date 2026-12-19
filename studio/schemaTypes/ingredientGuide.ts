@@ -29,7 +29,30 @@ export const ingredientGuide = defineType({
       validation: (r) => r.required(),
     }),
     defineField({ name: "summary", title: "Resumo", type: "text", rows: 2 }),
-    defineField({ name: "image", title: "Foto", type: "image", options: { hotspot: true } }),
+    defineField({
+      name: "image",
+      title: "Foto",
+      type: "image",
+      options: { hotspot: true },
+      description: "Aparece no topo do guia e nas redes sociais. Preenche o texto alternativo: é o que o Google lê.",
+      fields: [
+        defineField({
+          name: "alt",
+          title: "Texto alternativo (para o Google e leitores de ecrã)",
+          type: "string",
+          description: "Descreve o que se vê, em 140 caracteres ou menos.",
+          validation: (r) => r.max(140).warning("Descreve a foto em 140 caracteres ou menos."),
+        }),
+      ],
+    }),
+    defineField({
+      name: "seoDescription",
+      title: "Descrição para o Google (opcional)",
+      type: "text",
+      rows: 2,
+      description: "Até 155 caracteres, com o tema do guia e uma razão para clicar. Se ficar vazio, usa o resumo.",
+      validation: (r) => r.max(160).warning("Mais de 160 caracteres o Google corta."),
+    }),
     defineField({
       name: "groups",
       title: "Equivalências por país",

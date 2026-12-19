@@ -74,3 +74,22 @@ export function videoJsonLd(recipe: Recipe) {
 export function jsonLdString(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
+
+// Guia de ingredientes como artigo, para o Google perceber o autor, a data e a imagem.
+export function guideJsonLd(guide: { title: string; slug: string; summary?: string | null; seoDescription?: string | null; image?: string | null; publishedAt: string }) {
+  const url = `${siteUrl}/guia/${guide.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: guide.title,
+    description: guide.seoDescription || guide.summary || undefined,
+    image: [guide.image || `${siteUrl}/og.png`],
+    author: recipeAuthor(),
+    publisher: { "@id": `${siteUrl}/#organization` },
+    datePublished: guide.publishedAt,
+    dateModified: guide.publishedAt,
+    inLanguage: "pt-PT",
+    mainEntityOfPage: url,
+    url,
+  };
+}

@@ -1911,6 +1911,7 @@
       "_id": "guide-farinhas-portugal-suica",
       "image": null,
       "slug": "farinhas-portugal-suica",
+      "seoDescription": "Equivalências das farinhas T45, T55 e T65 na Suíça (Weissmehl, Halbweissmehl, Ruchmehl), com onde comprar e o que muda na prática.",
       "title": "Farinhas: de Portugal e França para a Suíça",
       "summary": "Na Suíça quase não se vê T45, T55 ou T65 na embalagem. Aqui ficam as equivalências e o que muda na prática.",
       "publishedAt": "2026-12-13T16:00:00.000Z",
@@ -2016,6 +2017,7 @@
       "_id": "guide-massa-fresca-hidratacao",
       "image": null,
       "slug": "massa-fresca-hidratacao",
+      "seoDescription": "Porque a massa fresca fica dura: hidratação, farinha certa e as quantidades que testei com farinhas suíças.",
       "title": "Massa fresca: porque fica dura?",
       "summary": "Notas dos meus testes de massa fresca com as farinhas que se encontram na Suíça.",
       "publishedAt": "2026-12-13T16:05:00.000Z",
@@ -2048,6 +2050,7 @@
       "_id": "guide-agar-agar-como-usar",
       "image": null,
       "slug": "agar-agar-como-usar",
+      "seoDescription": "Quanto agar-agar usar por 100 ml, como o ativar, como trocar a gelatina e como corrigir um gel mole. Doses por textura.",
       "title": "Agar-agar: que quantidade usar e como funciona",
       "summary": "Doses por tipo de textura, como o ativar e como trocar a gelatina. Com os erros que estragam o gel.",
       "publishedAt": "2026-12-19T13:30:00.000Z",
@@ -2061,9 +2064,16 @@
           "rows": [
             {
               "country": "Suíça",
-              "name": "Agar-Agar em pó",
-              "where": "Reformhaus, drogarias e lojas online",
-              "note": "Procura \"Agar-Agar\" em pó. Os flocos e as barras têm outra força.",
+              "name": "Texturas Agar (Ferran Adrià), agar-agar puro em pó",
+              "where": "Lojas online de gastronomia e pastelaria profissional",
+              "note": "É o que eu uso, e as doses desta página são para ele.",
+              "status": "testado"
+            },
+            {
+              "country": "Suíça",
+              "name": "Gelificante vegetal com agar-agar (ex.: Pâtissier)",
+              "where": "Migros e Coop",
+              "note": "É o mais fácil de encontrar, mas pode ser uma mistura. Lê a lista de ingredientes: se não for só agar-agar, segue a dose da embalagem em vez da desta página.",
               "status": "teorico"
             },
             {
