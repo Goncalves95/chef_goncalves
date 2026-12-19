@@ -1,8 +1,10 @@
 import Link from "next/link";
 import AdSlot from "@/components/AdSlot";
+import MenuFeature from "@/components/MenuFeature";
 import RecipeCard from "@/components/RecipeCard";
-import { getCategories, getMenus, getRecipes, recipesInCategory } from "@/lib/data";
-import { KIND_LABEL, type CategoryKind } from "@/lib/types";
+import { getCategories, getMenus, getRecipes, getThemes, recipesInCategory } from "@/lib/data";
+import { pickActive } from "@/lib/themes";
+import { KIND_LABEL, type CategoryKind, type Menu } from "@/lib/types";
 import { YOUTUBE_CHANNEL } from "@/lib/format";
 import { jsonLdString, websiteJsonLd } from "@/lib/seo";
 
@@ -10,9 +12,33 @@ export const revalidate = 60;
 
 const KINDS: CategoryKind[] = ["ocasiao", "prato", "principal"];
 
+// Tema ativo (calendário ou Studio) -> ocasião das receitas.
+const THEME_TO_OCCASION: Record<string, string> = {
+  natal: "natal",
+  "ano-novo": "ano-novo",
+  namorados: "dia-dos-namorados",
+  "namorados-br": "dia-dos-namorados",
+};
+const FEATURED_HEADING: Record<string, string> = {
+  natal: "Para a tua mesa de Natal",
+  "ano-novo": "Para brindar à passagem de ano",
+  "dia-dos-namorados": "Para um jantar a dois",
+};
+const occasionOf = (m: Menu) => m.recipes.flatMap((r) => r.categories).find((c) => c.kind === "ocasiao")?.slug;
+
 export default async function Home() {
-  const [recipes, menus, categories] = await Promise.all([getRecipes(), getMenus(), getCategories()]);
+  const [recipes, menus, categories, themes] = await Promise.all([
+    getRecipes(),
+    getMenus(),
+    getCategories(),
+    getThemes(),
+  ]);
   const latest = recipes.slice(0, 6);
+  const active = pickActive(themes);
+  const wanted = active ? THEME_TO_OCCASION[active.theme] : undefined;
+  const featured = menus.find((m) => occasionOf(m) === wanted) ?? menus[0];
+  const others = menus.filter((m) => m._id !== featured?._id);
+  const featuredHeading = (featured && FEATURED_HEADING[occasionOf(featured) ?? ""]) || "Menus de festas";
 
   return (
     <>
@@ -38,6 +64,27 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {featured && (
+        <section className="section">
+          <div className="container">
+            <h2 className="h2">{featuredHeading}</h2>
+            <p className="sub">Um menu completo de três pratos, com o plano para cozinhares sem stress.</p>
+            <MenuFeature menu={featured} />
+            <p className="menu-more">
+              {others.length > 0 && <span>Também: </span>}
+              {others.map((m) => (
+                <Link key={m._id} href={`/menus/${m.slug}`}>
+                  {m.title}
+                </Link>
+              ))}
+              <Link href="/menus" className="all">
+                Ver todos os menus →
+              </Link>
+            </p>
+          </div>
+        </section>
+      )}
 
       <section className="section">
         <div className="container">
@@ -65,31 +112,6 @@ export default async function Home() {
       <div className="container">
         <AdSlot />
       </div>
-
-      {menus.length > 0 && (
-        <section className="section">
-          <div className="container">
-            <h2 className="h2">Menus de festas</h2>
-            <p className="sub">Três pratos pensados para funcionarem juntos, com o plano para cozinhares sem stress.</p>
-            <div className="menus">
-              {menus.map((m) => (
-                <Link key={m._id} href={`/menus/${m.slug}`} className="menu-card">
-                  <div>
-                    <h3>{m.title}</h3>
-                    {m.summary && <p>{m.summary}</p>}
-                    <ol>
-                      {m.recipes.map((r) => (
-                        <li key={r._id}>{r.title}</li>
-                      ))}
-                    </ol>
-                  </div>
-                  <span className="go">Ver menu →</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       <section className="section">
         <div className="container">

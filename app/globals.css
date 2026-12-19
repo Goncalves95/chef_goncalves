@@ -422,3 +422,27 @@ body > main { flex: 1 0 auto; }
   .mf-course { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; }
   .mf-text { margin-top: 0; }
 }
+
+/* home: menu em destaque */
+.menu-more { margin: 18px 0 0; font-size: 14.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
+.menu-more a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.menu-more a:hover { color: var(--red); border-color: var(--red); }
+.menu-more a.all { margin-left: auto; color: var(--red); font-weight: 600; border-bottom: 0; }
+@media (max-width: 700px) { .menu-more a.all { margin-left: 0; } }
+
+/* guias: cartões */
+.guide-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin: 28px 0 64px; }
+.guide-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--red); border-radius: 10px; overflow: hidden; transition: border-color .15s, transform .15s; }
+.guide-card:hover { border-color: var(--red); transform: translateY(-2px); }
+.gc-thumb { aspect-ratio: 16 / 9; background: #111; overflow: hidden; }
+.gc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gc-thumb.ph { display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, #3a0b0e, #0b0b0b); }
+.gc-thumb.ph .gc-logo { width: 64px; height: 64px; object-fit: contain; }
+.gc-body { padding: 20px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+.gc-kicker { margin: 0 0 6px; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: var(--red); }
+.gc-body h3 { margin: 0; font-family: var(--serif); font-size: 23px; font-weight: 500; line-height: 1.25; }
+.gc-summary { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+.gc-summary::after { content: ""; display: block; width: 7px; height: 7px; background: var(--red); transform: rotate(45deg); margin: 18px 0 0 2px; }
+.gc-go { margin-top: auto; padding-top: 16px; color: var(--red); font-weight: 600; font-size: 14px; }
+@media (max-width: 700px) { .guide-cards { grid-template-columns: 1fr; gap: 20px; } .gc-body { padding: 18px 18px 20px; } }
+.gc-thumb.ph { aspect-ratio: 21 / 9; }
