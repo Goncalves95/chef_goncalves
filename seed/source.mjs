@@ -272,6 +272,53 @@ export const recipes = [
       "Coulis por cima da panna cotta no copo, 3 framboesas frescas e uma folha de hortelã pequena. Para desenformar, mergulha o ramequim 5 segundos em água quente e vira sobre o prato.",
     tip: null,
   },
+  {
+    slug: "mil-folhas-creme-de-baunilha-coulis-de-frutos-vermelhos",
+    title: "Mil-folhas com creme de baunilha e coulis de frutos vermelhos",
+    summary: "Massa folhada estaladiça, creme de baunilha e morango fresco. Sobremesa de pastelaria que se monta em 5 minutos.",
+    servings: 4,
+    activeTime: 60,
+    cookTime: 20,
+    cuisine: "Francesa",
+    seoDescription: "Mil-folhas caseira com massa folhada crocante, creme de baunilha e coulis de frutos vermelhos. Passo a passo com tempos e truques de pastelaria.",
+    categories: ["sobremesa"],
+    publishedAt: "2026-12-19T12:00:00Z",
+    ingredientGroups: [
+      g("Massa", [
+        i(1, null, "rolo de massa folhada", "cerca de 275 g, já estendida"),
+        i(2, "c. de sopa", "açúcar em pó", "para polvilhar"),
+      ]),
+      g("Creme pasteleiro de baunilha", [
+        i(300, "ml", "leite"),
+        i(1, null, "vagem de baunilha", "ou 1 c. de chá de extrato"),
+        i(3, null, "gemas"),
+        i(60, "g", "açúcar"),
+        i(30, "g", "amido de milho (maisena)"),
+        i(15, "g", "manteiga"),
+      ]),
+      g("Coulis de frutos vermelhos", [
+        i(150, "g", "frutos vermelhos", "podem ser congelados"),
+        i(30, "g", "açúcar"),
+        i(0.5, null, "limão", "só o sumo"),
+      ]),
+      g("Para decorar", [
+        i(4, null, "morangos", "cortados em brunoise"),
+        i(4, null, "folhas de hortelã pequenas"),
+      ]),
+    ],
+    steps: [
+      "Creme: aquece o leite com a vagem aberta e as sementes até quase ferver. Tira do lume e deixa infundir 10 minutos.",
+      "Creme: bate as gemas com o açúcar e o amido até ficar liso. Deita o leite quente aos poucos, a mexer, e leva tudo de volta ao lume médio. Mexe sem parar até engrossar e ferver 1 minuto. Tira do lume, junta a manteiga e retira a vagem.",
+      "Creme: passa para uma taça, cobre com película aderente em contacto com o creme e deixa arrefecer. Leva ao frigorífico pelo menos 2 horas.",
+      "Massa: liga o forno a 200 °C. Com um cortador de 8 cm, corta 12 círculos de massa folhada e pica-os com um garfo. Coloca-os num tabuleiro com papel vegetal, cobre com outro papel e outro tabuleiro por cima, para a massa não crescer demasiado.",
+      "Massa: coze 15 minutos. Tira o tabuleiro de cima, polvilha com açúcar em pó e coze mais 3 a 5 minutos, até ficar dourada e estaladiça. Deixa arrefecer em grelha.",
+      "Coulis: coze os frutos vermelhos com o açúcar e 1 colher de sopa de água durante 5 minutos. Tritura, passa por uma peneira, junta o limão e deixa arrefecer.",
+      "Montar: bate o creme com uma vara de arames para ficar liso e passa-o para um saco de pasteleiro com bico redondo. Faz pontos de creme sobre um círculo de massa, tapa com outro, repete e fecha com o terceiro. Faz o mesmo com as outras 3 mil-folhas.",
+    ],
+    plating:
+      "Num prato branco, salpica o coulis com uma colher, sacudindo-a rente ao prato. Põe a mil-folhas ao centro, polvilha com açúcar em pó, coloca a brunoise de morango no topo e uma folha de hortelã.",
+    tip: "Monta a mil-folhas no máximo 30 minutos antes de servir, porque o creme amolece a massa. O creme e o coulis fazem-se na véspera, e a massa fica 2 dias numa caixa fechada.",
+  },
   // ---------------------------------------------------- DIA DOS NAMORADOS
   {
     slug: "burrata-coracoes-de-beterraba",

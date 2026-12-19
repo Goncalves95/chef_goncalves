@@ -57,6 +57,9 @@ for (const r of recipes) {
       summary: r.summary,
       servings: r.servings,
       activeTime: r.activeTime,
+      cookTime: r.cookTime,
+      cuisine: r.cuisine,
+      seoDescription: r.seoDescription,
       categories: r.categories.map((s) => ({
         _key: key("c", s),
         _type: "reference",
