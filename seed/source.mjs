@@ -376,8 +376,8 @@ export const recipes = [
   },
   {
     slug: "bolo-de-cenoura-calda-de-laranja-ganache-e-chantilly",
-    title: "Bolo de cenoura com calda de laranja, ganache de chocolate e chantilly",
-    summary: "Bolo de cenoura fofo, regado com calda de laranja e servido com ganache, chantilly, gelado de baunilha e crumble de cenoura.",
+    title: "Mini bolos de cenoura com calda de laranja, ganache e gelado de baunilha",
+    summary: "Mini bolos de cenoura fofos regados com calda de laranja, com ganache, chantilly, gelado de baunilha e crumble. Uma sobremesa de restaurante, feita em casa.",
     servings: 6,
     activeTime: 90,
     cookTime: 40,
