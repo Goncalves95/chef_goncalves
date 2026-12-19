@@ -2043,6 +2043,130 @@
           "status": "teorico"
         }
       ]
+    },
+    {
+      "_id": "guide-agar-agar-como-usar",
+      "image": null,
+      "slug": "agar-agar-como-usar",
+      "title": "Agar-agar: que quantidade usar e como funciona",
+      "summary": "Doses por tipo de textura, como o ativar e como trocar a gelatina. Com os erros que estragam o gel.",
+      "publishedAt": "2026-12-19T13:30:00.000Z",
+      "relatedRecipeSlugs": [
+        "bolo-de-cenoura-calda-de-laranja-ganache-e-chantilly",
+        "panna-cotta-de-baunilha-coulis-de-framboesa"
+      ],
+      "groups": [
+        {
+          "title": "Onde encontrar (em pó)",
+          "rows": [
+            {
+              "country": "Suíça",
+              "name": "Agar-Agar em pó",
+              "where": "Reformhaus, drogarias e lojas online",
+              "note": "Procura \"Agar-Agar\" em pó. Os flocos e as barras têm outra força.",
+              "status": "teorico"
+            },
+            {
+              "country": "Portugal",
+              "name": "Agar-agar em pó",
+              "where": "Lojas de produtos naturais e ervanárias",
+              "note": null,
+              "status": "teorico"
+            },
+            {
+              "country": "Brasil",
+              "name": "Ágar-ágar em pó",
+              "where": "Lojas de produtos naturais e de ingredientes para confeitaria",
+              "note": "No Brasil também se escreve ágar-ágar.",
+              "status": "teorico"
+            }
+          ]
+        }
+      ],
+      "conversions": [
+        {
+          "label": "Gel mole (panna cotta, creme)",
+          "value": "0,4 a 0,5 g por 100 ml",
+          "note": "Treme e desenforma sem partir.",
+          "status": "teorico"
+        },
+        {
+          "label": "Gel firme (cubos, gelatina de fruta)",
+          "value": "0,8 a 1 g por 100 ml",
+          "note": "Corta-se em cubos limpos.",
+          "status": "teorico"
+        },
+        {
+          "label": "Gel para triturar (pontos e gotas de restaurante)",
+          "value": "1 g por 100 ml",
+          "note": "É o gel de citrinos das nossas receitas: 1,5 g para 150 ml. Solidifica e depois tritura-se até ficar liso.",
+          "status": "teorico"
+        },
+        {
+          "label": "Pérolas ou caviar",
+          "value": "0,5 a 0,8 g por 100 ml",
+          "note": "Gotas do líquido quente num óleo neutro bem frio.",
+          "status": "teorico"
+        },
+        {
+          "label": "Trocar gelatina por agar-agar",
+          "value": "1 g de agar-agar ≈ 8 g de gelatina em pó",
+          "note": "Regra aproximada. A textura muda, por isso testa antes.",
+          "status": "teorico"
+        },
+        {
+          "label": "Medir sem balança",
+          "value": "½ c. de chá de pó ≈ 1 a 1,5 g",
+          "note": "É impreciso. O ideal é uma balança de 0,1 g.",
+          "status": "teorico"
+        }
+      ],
+      "tips": [
+        {
+          "text": "O agar-agar só ativa depois de ferver 1 a 2 minutos, a mexer. A gelatina não pode ferver, mas o agar tem de ferver.",
+          "status": "teorico"
+        },
+        {
+          "text": "Dispersa o pó no líquido frio antes de aquecer, para não fazer grumos.",
+          "status": "teorico"
+        },
+        {
+          "text": "Solidifica sozinho entre 35 e 40 °C, sem frigorífico. Se demorares, endurece na panela: volta a aquecer e mexe.",
+          "status": "teorico"
+        },
+        {
+          "text": "Líquidos ácidos (laranja, limão, maracujá) enfraquecem o gel. Usa a dose mais alta da tabela.",
+          "status": "teorico"
+        },
+        {
+          "text": "Se o gel ficar duro ou quebradiço, tritura-o com uma colher de líquido para fazer um gel liso e cremoso. É assim que se fazem os pontos de gel nos pratos de restaurante.",
+          "status": "teorico"
+        },
+        {
+          "text": "Ao contrário da gelatina, o agar-agar não derrete na boca e dá um gel mais quebradiço. Para uma textura cremosa, usa menos ou tritura.",
+          "status": "teorico"
+        },
+        {
+          "text": "O gel é reversível: se ficou mole, volta a aquecer até derreter, junta 0,2 a 0,3 g de agar-agar por 100 ml (disperso numa colher de líquido frio) e ferve outra vez 1 a 2 minutos. Se ficou duro, derrete e junta um pouco de líquido. Não repitas mais de 2 vezes: ferver demasiado, sobretudo com ácidos, enfraquece o agar.",
+          "status": "teorico"
+        },
+        {
+          "text": "Aguenta o calor, só derrete acima de cerca de 85 °C. Serve para sobremesas que ficam fora do frigorífico.",
+          "status": "teorico"
+        },
+        {
+          "text": "É vegetal, por isso serve para versões vegetarianas. Na panna cotta fica mais firme e menos cremosa do que com gelatina.",
+          "status": "teorico"
+        },
+        {
+          "text": "As doses são para agar-agar em pó. Os flocos e as barras têm outra força: vê a conversão na embalagem.",
+          "status": "teorico"
+        },
+        {
+          "text": "A força varia com a marca. Testa a dose uma vez antes do jantar.",
+          "status": "teorico"
+        }
+      ]
     }
   ]
 }
