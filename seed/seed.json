@@ -1245,6 +1245,280 @@
       "relatedSlugs": []
     },
     {
+      "_id": "recipe-bolo-de-cenoura-calda-de-laranja-ganache-e-chantilly",
+      "slug": "bolo-de-cenoura-calda-de-laranja-ganache-e-chantilly",
+      "title": "Bolo de cenoura com calda de laranja, ganache de chocolate e chantilly",
+      "summary": "Bolo de cenoura fofo, regado com calda de laranja e servido com ganache, chantilly, gelado de baunilha e crumble de cenoura.",
+      "servings": 6,
+      "activeTime": 90,
+      "cookTime": 40,
+      "cuisine": "Brasileira",
+      "seoDescription": "Bolo de cenoura fofo com calda de laranja, ganache de chocolate ou chantilly, gelado de baunilha, crumble e coulis. Sobremesa de restaurante em casa.",
+      "categories": [
+        {
+          "_id": "category-sobremesa",
+          "slug": "sobremesa",
+          "title": "Sobremesa",
+          "kind": "prato",
+          "order": 3
+        }
+      ],
+      "publishedAt": "2026-12-19T13:00:00Z",
+      "ingredientGroups": [
+        {
+          "title": "Bolo de cenoura",
+          "items": [
+            {
+              "amount": 300,
+              "unit": "g",
+              "name": "cenouras",
+              "note": "descascadas e em rodelas"
+            },
+            {
+              "amount": 4,
+              "unit": null,
+              "name": "ovos"
+            },
+            {
+              "amount": 200,
+              "unit": "ml",
+              "name": "óleo neutro"
+            },
+            {
+              "amount": 300,
+              "unit": "g",
+              "name": "açúcar"
+            },
+            {
+              "amount": 300,
+              "unit": "g",
+              "name": "farinha de trigo"
+            },
+            {
+              "amount": 1,
+              "unit": "c. de sopa",
+              "name": "fermento em pó"
+            },
+            {
+              "amount": 1,
+              "unit": null,
+              "name": "laranja",
+              "note": "só a raspa"
+            }
+          ]
+        },
+        {
+          "title": "Calda de laranja",
+          "items": [
+            {
+              "amount": 150,
+              "unit": "ml",
+              "name": "sumo de laranja"
+            },
+            {
+              "amount": 60,
+              "unit": "g",
+              "name": "açúcar"
+            }
+          ]
+        },
+        {
+          "title": "Ganache de chocolate",
+          "items": [
+            {
+              "amount": 150,
+              "unit": "g",
+              "name": "chocolate negro",
+              "note": "55 a 70%"
+            },
+            {
+              "amount": 100,
+              "unit": "ml",
+              "name": "natas",
+              "note": "35% de gordura"
+            },
+            {
+              "amount": 15,
+              "unit": "g",
+              "name": "manteiga"
+            }
+          ]
+        },
+        {
+          "title": "Chantilly",
+          "items": [
+            {
+              "amount": 200,
+              "unit": "ml",
+              "name": "natas",
+              "note": "35% de gordura, bem frias"
+            },
+            {
+              "amount": 2,
+              "unit": "c. de sopa",
+              "name": "açúcar em pó"
+            },
+            {
+              "amount": 0.5,
+              "unit": "c. de chá",
+              "name": "extrato de baunilha"
+            }
+          ]
+        },
+        {
+          "title": "Coulis de frutos vermelhos",
+          "items": [
+            {
+              "amount": 150,
+              "unit": "g",
+              "name": "frutos vermelhos",
+              "note": "podem ser congelados"
+            },
+            {
+              "amount": 30,
+              "unit": "g",
+              "name": "açúcar"
+            },
+            {
+              "amount": 0.5,
+              "unit": null,
+              "name": "limão",
+              "note": "só o sumo"
+            }
+          ]
+        },
+        {
+          "title": "Gel de citrinos",
+          "items": [
+            {
+              "amount": 100,
+              "unit": "ml",
+              "name": "sumo de laranja"
+            },
+            {
+              "amount": 50,
+              "unit": "ml",
+              "name": "sumo de limão"
+            },
+            {
+              "amount": 30,
+              "unit": "g",
+              "name": "açúcar"
+            },
+            {
+              "amount": 1.5,
+              "unit": "g",
+              "name": "agar-agar em pó",
+              "note": "cerca de ½ c. de chá"
+            }
+          ]
+        },
+        {
+          "title": "Crumble de cenoura e laranja",
+          "items": [
+            {
+              "amount": 100,
+              "unit": "g",
+              "name": "farinha de trigo"
+            },
+            {
+              "amount": 50,
+              "unit": "g",
+              "name": "amêndoa em pó"
+            },
+            {
+              "amount": 80,
+              "unit": "g",
+              "name": "manteiga fria",
+              "note": "em cubos"
+            },
+            {
+              "amount": 60,
+              "unit": "g",
+              "name": "açúcar"
+            },
+            {
+              "amount": 50,
+              "unit": "g",
+              "name": "cenoura ralada fina"
+            },
+            {
+              "amount": 1,
+              "unit": null,
+              "name": "laranja",
+              "note": "só a raspa"
+            }
+          ]
+        },
+        {
+          "title": "Raspas de laranja confitadas",
+          "items": [
+            {
+              "amount": 2,
+              "unit": null,
+              "name": "laranjas",
+              "note": "só a casca, em tiras finas, sem a parte branca"
+            },
+            {
+              "amount": 100,
+              "unit": "g",
+              "name": "açúcar"
+            },
+            {
+              "amount": 100,
+              "unit": "ml",
+              "name": "água"
+            },
+            {
+              "amount": 2,
+              "unit": "c. de sopa",
+              "name": "açúcar",
+              "note": "para passar as raspas"
+            }
+          ]
+        },
+        {
+          "title": "Para servir",
+          "items": [
+            {
+              "amount": 6,
+              "unit": null,
+              "name": "bolas de gelado de baunilha",
+              "note": "de boa qualidade"
+            },
+            {
+              "amount": 3,
+              "unit": null,
+              "name": "morangos",
+              "note": "cortados ao meio"
+            },
+            {
+              "amount": 6,
+              "unit": null,
+              "name": "folhas de hortelã pequenas"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Bolo: liga o forno a 180 °C e unta e forra uma forma de 20 x 30 cm. Bate no liquidificador as cenouras, os ovos, o óleo e a raspa de laranja até ficar liso. Junta o açúcar e bate mais 1 minuto.",
+        "Bolo: passa para uma taça, envolve a farinha peneirada e por fim o fermento, sem bater demais. Deita na forma e coze 35 a 40 minutos, até um palito sair limpo. Deixa repousar 10 minutos.",
+        "Calda: ferve o sumo de laranja com o açúcar 5 minutos, até ficar ligeiramente xaroposo. Fura o bolo ainda morno com um palito e rega com a calda. Deixa arrefecer e corta em 18 retângulos.",
+        "Raspas confitadas: escalda as tiras de casca 3 vezes, em água fria nova levada à fervura, para tirar o amargo. Cozinha em lume brando na calda de açúcar e água 15 a 20 minutos, até ficarem translúcidas. Escorre, passa por açúcar e deixa secar numa grelha.",
+        "Crumble: liga o forno a 160 °C. Esfarela a farinha, a amêndoa, o açúcar e a manteiga fria até ficar areado. Junta a cenoura, bem espremida num pano, e a raspa. Espalha num tabuleiro e coze 20 a 25 minutos, a mexer a meio, até ficar dourado e seco. Deixa arrefecer.",
+        "Coulis: coze os frutos vermelhos com o açúcar e 1 colher de sopa de água durante 5 minutos. Tritura, passa por uma peneira fina, junta o limão e deixa arrefecer.",
+        "Gel de citrinos: leva os sumos, o açúcar e o agar-agar à fervura, a mexer, e deixa 1 minuto. Deita num recipiente e leva ao frigorífico 30 minutos até solidificar. Tritura até ficar um gel liso e passa para um biberão ou um saco de pasteleiro.",
+        "Ganache: aquece as natas até quase ferver e deita sobre o chocolate picado. Deixa 1 minuto e mexe do centro para fora até ficar brilhante. Junta a manteiga e deixa chegar a uma textura de creme espesso, ainda morno.",
+        "Chantilly: bate as natas bem frias com o açúcar em pó e a baunilha até picos firmes. Passa para um saco de pasteleiro com bico de estrela.",
+        "Montar: cobre 12 dos retângulos com ganache. Nos outros 6, faz ondas de chantilly."
+      ],
+      "plating": "Num prato branco, pincela uma faixa de coulis em diagonal. Coloca por cima 2 bolos com ganache e 1 com chantilly. Põe um monte de crumble ao fundo com uma bola de gelado por cima. Finaliza com morango e raspas confitadas nos bolos com ganache, e uma raspa e uma gota de gel no do chantilly. Termina com gotas de gel e hortelã.",
+      "tip": "Quase tudo se faz na véspera: o bolo, a calda, o coulis, o gel, o crumble e as raspas. Na hora, só tens de fazer o chantilly e montar. O crumble guarda-se fechado numa lata. Sem tempo, o gelado e o gel podem ser omitidos, e o bolo fica igualmente bom só com a ganache.",
+      "image": null,
+      "videoUrl": null,
+      "relatedSlugs": []
+    },
+    {
       "_id": "recipe-burrata-coracoes-de-beterraba",
       "slug": "burrata-coracoes-de-beterraba",
       "title": "Burrata com corações de beterraba, mel e avelãs",
