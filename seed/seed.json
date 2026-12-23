@@ -111,6 +111,13 @@
       "title": "Cremes e recheios",
       "kind": "base",
       "order": 5
+    },
+    {
+      "_id": "category-bases-de-pastelaria",
+      "slug": "bases-de-pastelaria",
+      "title": "Bases de pastelaria",
+      "kind": "base",
+      "order": 6
     }
   ],
   "recipes": [
@@ -1857,6 +1864,255 @@
       "image": null,
       "videoUrl": null,
       "relatedSlugs": []
+    },
+    {
+      "_id": "recipe-merengue-frances",
+      "slug": "merengue-frances",
+      "title": "Merengue francês (merengues secos e crocantes)",
+      "summary": "O merengue mais simples: claras e açúcar batidos a frio e secos no forno. Para merengues crocantes, pavlova e decoração.",
+      "servings": 8,
+      "activeTime": 20,
+      "cookTime": 100,
+      "cuisine": "Francesa",
+      "seoDescription": "Merengue francês passo a passo: quantidades, ponto de neve firme e forno a 90 °C para merengues secos e crocantes. Saiba quando usar e quando escolher o suíço ou o italiano.",
+      "categories": [
+        {
+          "_id": "category-bases-e-molhos",
+          "slug": "bases-e-molhos",
+          "title": "Bases e molhos",
+          "kind": "prato",
+          "order": 4
+        },
+        {
+          "_id": "category-bases-de-pastelaria",
+          "slug": "bases-de-pastelaria",
+          "title": "Bases de pastelaria",
+          "kind": "base",
+          "order": 6
+        }
+      ],
+      "related": [
+        "merengue-suico",
+        "merengue-italiano"
+      ],
+      "publishedAt": "2026-12-23T12:00:00Z",
+      "ingredientGroups": [
+        {
+          "title": "Merengue",
+          "items": [
+            {
+              "amount": 100,
+              "unit": "g",
+              "name": "claras",
+              "note": "cerca de 3 ovos, à temperatura ambiente"
+            },
+            {
+              "amount": 100,
+              "unit": "g",
+              "name": "açúcar fino (açúcar branco extrafino)"
+            },
+            {
+              "amount": 100,
+              "unit": "g",
+              "name": "açúcar em pó (açúcar glacê)",
+              "note": "peneirado"
+            },
+            {
+              "amount": null,
+              "unit": null,
+              "name": "Sal",
+              "note": "1 pitada"
+            },
+            {
+              "amount": 0.5,
+              "unit": "c. de chá",
+              "name": "sumo de limão",
+              "note": "ou 1 pitada de cremor tártaro"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Preparar: forra um tabuleiro com papel vegetal e liga o forno a 90 °C (sem ventilação, se possível). A taça e o batedor têm de estar limpos e sem gordura: limpa-os com um pouco de limão ou vinagre.",
+        "Espuma: bate as claras com o sal e o sumo de limão em velocidade média, até ficarem com espuma fina, como espuma de banho.",
+        "Açúcar fino: aumenta a velocidade e vai juntando o açúcar fino, uma colher de cada vez, com 15 a 20 segundos entre elas. Bate 5 a 8 minutos até teres ponto de neve firme e brilhante: ao levantar o batedor, o bico fica de pé.",
+        "Açúcar em pó: com uma espátula, incorpora o açúcar em pó em movimentos de baixo para cima, sem bater, para não deixares as claras perderem o ar.",
+        "Moldar: passa para um saco de pasteleiro com bico de estrela e faz beijinhos de 3 cm, ou espalha em disco para uma pavlova.",
+        "Secar: leva ao forno 1 h 30 a 2 horas (a pavlova precisa de mais tempo). Os merengues estão prontos quando se soltam do papel sem pegar. Desliga e deixa arrefecer dentro do forno, com a porta entreaberta."
+      ],
+      "plating": "Serve os beijinhos com creme batido e frutos vermelhos, ou usa-os em lascas por cima de um mousse. Guarda-os numa lata bem fechada: o ar húmido amolece-os.",
+      "tip": "É o merengue mais frágil: é feito com claras cruas e fica cru por dentro se não secar bem. Para decorar, cobrir ou usar em cremes, prefere o suíço ou o italiano. Não faças em dias de chuva ou muito húmidos.",
+      "image": null,
+      "videoUrl": null,
+      "relatedSlugs": [
+        "merengue-suico",
+        "merengue-italiano"
+      ]
+    },
+    {
+      "_id": "recipe-merengue-suico",
+      "slug": "merengue-suico",
+      "title": "Merengue suíço (brilhante e estável)",
+      "summary": "Claras e açúcar aquecidos a banho-maria e batidos até arrefecer. Brilhante, estável e perfeito para pontos e rosetas.",
+      "servings": 8,
+      "activeTime": 25,
+      "cookTime": 60,
+      "cuisine": "Suíça",
+      "seoDescription": "Merengue suíço passo a passo: claras e açúcar a banho-maria a 65 °C e batidas até arrefecer. Brilhante, firme e ideal para pontos, rosetas, maçarico e buttercream.",
+      "categories": [
+        {
+          "_id": "category-bases-e-molhos",
+          "slug": "bases-e-molhos",
+          "title": "Bases e molhos",
+          "kind": "prato",
+          "order": 4
+        },
+        {
+          "_id": "category-bases-de-pastelaria",
+          "slug": "bases-de-pastelaria",
+          "title": "Bases de pastelaria",
+          "kind": "base",
+          "order": 6
+        }
+      ],
+      "related": [
+        "merengue-frances",
+        "merengue-italiano"
+      ],
+      "publishedAt": "2026-12-23T12:01:00Z",
+      "ingredientGroups": [
+        {
+          "title": "Merengue",
+          "items": [
+            {
+              "amount": 100,
+              "unit": "g",
+              "name": "claras",
+              "note": "cerca de 3 ovos"
+            },
+            {
+              "amount": 200,
+              "unit": "g",
+              "name": "açúcar branco fino"
+            },
+            {
+              "amount": null,
+              "unit": null,
+              "name": "Sal",
+              "note": "1 pitada"
+            },
+            {
+              "amount": 0.5,
+              "unit": "c. de chá",
+              "name": "sumo de limão",
+              "note": "ou umas gotas de extrato de baunilha"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Banho-maria: leva uma panela com 3 a 4 cm de água a ferver lentamente. A taça (de metal ou vidro) assenta sobre a panela sem tocar na água.",
+        "Aquecer: mistura as claras, o açúcar e o sal na taça e mexe com um batedor de varas sem parar, até chegar aos 65 °C, ou até o açúcar estar dissolvido: esfrega um pouco entre os dedos e não deve sentir grãos.",
+        "Bater: passa de imediato para a batedeira, com o batedor de varas, e bate em velocidade alta 8 a 10 minutos, até a taça já estar fria ao toque (cerca de 30 °C) e o merengue estar com bico firme e muito brilhante.",
+        "Aromatizar: junta o limão ou a baunilha nos últimos 30 segundos.",
+        "Moldar: passa para um saco de pasteleiro e faz rosetas, pontos ou pequenos picos diretamente na sobremesa. Para decorações crocantes, faz pontos sobre papel vegetal e seca no forno a 90 °C durante 1 hora a 1 h 30.",
+        "Maçarico: se quiseres, dá um toque de maçarico para dourar as pontas."
+      ],
+      "plating": "Faz pontos de tamanhos diferentes, como pequenas gotas brancas, junto de um copo de panna cotta ou à volta de um prato. Dá um toque de maçarico nos mais altos para criar contraste.",
+      "tip": "Para buttercream, bate até a taça estar fria e só então junta a manteiga em pomada, aos poucos. Como as claras são aquecidas, é mais seguro do que o francês. Guarda-o até 2 dias no frigorífico e bate de novo antes de usar.",
+      "image": null,
+      "videoUrl": null,
+      "relatedSlugs": [
+        "merengue-frances",
+        "merengue-italiano"
+      ]
+    },
+    {
+      "_id": "recipe-merengue-italiano",
+      "slug": "merengue-italiano",
+      "title": "Merengue italiano (o mais estável)",
+      "summary": "Calda de açúcar a 118 °C vertida sobre as claras batidas. O mais estável: aguenta o forno, o maçarico e o buttercream.",
+      "servings": 8,
+      "activeTime": 30,
+      "cookTime": 10,
+      "cuisine": "Italiana",
+      "seoDescription": "Merengue italiano passo a passo: calda de açúcar a 118 °C sobre claras em neve. O mais estável, ideal para tarte de limão merengada, buttercream, mousses e maçarico.",
+      "categories": [
+        {
+          "_id": "category-bases-e-molhos",
+          "slug": "bases-e-molhos",
+          "title": "Bases e molhos",
+          "kind": "prato",
+          "order": 4
+        },
+        {
+          "_id": "category-bases-de-pastelaria",
+          "slug": "bases-de-pastelaria",
+          "title": "Bases de pastelaria",
+          "kind": "base",
+          "order": 6
+        }
+      ],
+      "related": [
+        "merengue-frances",
+        "merengue-suico"
+      ],
+      "publishedAt": "2026-12-23T12:02:00Z",
+      "ingredientGroups": [
+        {
+          "title": "Calda",
+          "items": [
+            {
+              "amount": 200,
+              "unit": "g",
+              "name": "açúcar branco"
+            },
+            {
+              "amount": 60,
+              "unit": "ml",
+              "name": "água"
+            }
+          ]
+        },
+        {
+          "title": "Claras",
+          "items": [
+            {
+              "amount": 100,
+              "unit": "g",
+              "name": "claras",
+              "note": "cerca de 3 ovos, à temperatura ambiente"
+            },
+            {
+              "amount": null,
+              "unit": null,
+              "name": "Sal",
+              "note": "1 pitada"
+            },
+            {
+              "amount": 0.5,
+              "unit": "c. de chá",
+              "name": "sumo de limão"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Calda: num tacho pequeno, junta o açúcar e a água sem mexer. Leva a lume médio com um termómetro de calda mergulhado. Quando o açúcar derreter e ferver, não mexas mais: limpa os bordos com um pincel molhado, para não cristalizar.",
+        "Claras: quando a calda chegar aos 110 °C, começa a bater as claras com o sal e o limão em velocidade média até fazerem ponto de neve mole.",
+        "Ponto: tira a calda do lume aos 118 °C (ponto de bola mole): uma gota na água fria forma uma bola macia que se deixa moldar.",
+        "Verter: com a batedeira a velocidade média-baixa, deita a calda em fio fino pela parede da taça, sem tocar nas varas, para não salpicar nem fazer caramelo no batedor.",
+        "Bater: aumenta a velocidade e bate 8 a 10 minutos, até o merengue estar firme, muito brilhante e a taça já fria ao toque.",
+        "Usar: usa de imediato, em saco de pasteleiro, para cobrir uma tarte de limão ou fazer picos. Dá um toque de maçarico para dourar."
+      ],
+      "plating": "Cobre uma tarte de limão com picos e dá um toque de maçarico. Também fica bem em copos, em mousses e em bolos de aniversário.",
+      "tip": "É o mais estável dos três e o mais usado em buttercream (junta manteiga em pomada à taça já fria) e em tartes: aguenta várias horas sem desfazer. Para pequenas quantidades, usa um tacho pequeno e inclina o termómetro, para a ponta ficar mergulhada. A calda a 118 °C queima: cuidado com os salpicos.",
+      "image": null,
+      "videoUrl": null,
+      "relatedSlugs": [
+        "merengue-frances",
+        "merengue-suico"
+      ]
     }
   ],
   "menus": [
