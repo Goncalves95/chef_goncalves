@@ -71,11 +71,18 @@
       "order": 4
     },
     {
+      "_id": "category-bolos-e-pastelaria",
+      "slug": "bolos-e-pastelaria",
+      "title": "Bolos e pastelaria",
+      "kind": "prato",
+      "order": 4
+    },
+    {
       "_id": "category-bases-e-molhos",
       "slug": "bases-e-molhos",
       "title": "Bases e molhos",
       "kind": "prato",
-      "order": 4
+      "order": 5
     },
     {
       "_id": "category-molhos",
@@ -681,6 +688,9 @@
       "summary": "Pele de pato estaladiça a partir da frigideira fria, molho de laranja e um puré de aipo-rábano cremoso.",
       "servings": 4,
       "activeTime": 50,
+      "cookTime": 30,
+      "cuisine": "Francesa",
+      "seoDescription": "Peito de pato com pele estaladiça e ponto rosado, molho de laranja, puré de aipo-rábano e couve-de-bruxelas. Receita de restaurante para fazer em casa.",
       "categories": [
         {
           "_id": "category-ano-novo",
@@ -1822,7 +1832,7 @@
           "slug": "bases-e-molhos",
           "title": "Bases e molhos",
           "kind": "prato",
-          "order": 4
+          "order": 5
         },
         {
           "_id": "category-molhos",
@@ -1881,7 +1891,7 @@
           "slug": "bases-e-molhos",
           "title": "Bases e molhos",
           "kind": "prato",
-          "order": 4
+          "order": 5
         },
         {
           "_id": "category-bases-de-pastelaria",
@@ -1965,7 +1975,7 @@
           "slug": "bases-e-molhos",
           "title": "Bases e molhos",
           "kind": "prato",
-          "order": 4
+          "order": 5
         },
         {
           "_id": "category-bases-de-pastelaria",
@@ -2043,7 +2053,7 @@
           "slug": "bases-e-molhos",
           "title": "Bases e molhos",
           "kind": "prato",
-          "order": 4
+          "order": 5
         },
         {
           "_id": "category-bases-de-pastelaria",
@@ -2111,6 +2121,218 @@
       "videoUrl": null,
       "relatedSlugs": [
         "merengue-frances",
+        "merengue-suico"
+      ]
+    },
+    {
+      "_id": "recipe-tronco-de-natal-floresta-negra",
+      "slug": "tronco-de-natal-floresta-negra",
+      "title": "Tronco de Natal Floresta Negra com cogumelos de merengue",
+      "summary": "Biscuit de chocolate regado com Röteli, creme de mascarpone e frutos vermelhos, coberto de ganache e decorado com cogumelos de merengue suíço.",
+      "servings": 8,
+      "activeTime": 120,
+      "cookTime": 100,
+      "cuisine": "Francesa",
+      "seoDescription": "Tronco de Natal inspirado na Floresta Negra: biscuit de chocolate, creme de mascarpone, frutos vermelhos e licor Röteli, ganache firme e cogumelos de merengue suíço. Passo a passo.",
+      "categories": [
+        {
+          "_id": "category-natal",
+          "slug": "natal",
+          "title": "Natal",
+          "kind": "ocasiao",
+          "order": 1
+        },
+        {
+          "_id": "category-sobremesa",
+          "slug": "sobremesa",
+          "title": "Sobremesa",
+          "kind": "prato",
+          "order": 3
+        },
+        {
+          "_id": "category-bolos-e-pastelaria",
+          "slug": "bolos-e-pastelaria",
+          "title": "Bolos e pastelaria",
+          "kind": "prato",
+          "order": 4
+        }
+      ],
+      "related": [
+        "merengue-suico"
+      ],
+      "publishedAt": "2026-12-23T13:00:00Z",
+      "ingredientGroups": [
+        {
+          "title": "Biscuit de chocolate",
+          "items": [
+            {
+              "amount": 4,
+              "unit": null,
+              "name": "ovos",
+              "note": "separados, à temperatura ambiente"
+            },
+            {
+              "amount": 110,
+              "unit": "g",
+              "name": "açúcar"
+            },
+            {
+              "amount": 40,
+              "unit": "g",
+              "name": "farinha de trigo",
+              "note": "peneirada"
+            },
+            {
+              "amount": 30,
+              "unit": "g",
+              "name": "cacau em pó sem açúcar",
+              "note": "peneirado"
+            },
+            {
+              "amount": null,
+              "unit": null,
+              "name": "Sal",
+              "note": "1 pitada"
+            }
+          ]
+        },
+        {
+          "title": "Calda de Röteli",
+          "items": [
+            {
+              "amount": 100,
+              "unit": "ml",
+              "name": "água"
+            },
+            {
+              "amount": 50,
+              "unit": "g",
+              "name": "açúcar"
+            },
+            {
+              "amount": 50,
+              "unit": "ml",
+              "name": "Röteli",
+              "note": "licor de cereja dos Grisões; ou kirsch"
+            }
+          ]
+        },
+        {
+          "title": "Frutos vermelhos ao Röteli",
+          "items": [
+            {
+              "amount": 250,
+              "unit": "g",
+              "name": "mix de frutos vermelhos congelados",
+              "note": "cerejas, morangos, amoras, framboesas; os morangos grandes cortados ao meio"
+            },
+            {
+              "amount": 40,
+              "unit": "g",
+              "name": "açúcar"
+            },
+            {
+              "amount": 1,
+              "unit": "c. de sopa",
+              "name": "amido de milho (maisena)"
+            },
+            {
+              "amount": 30,
+              "unit": "ml",
+              "name": "Röteli"
+            }
+          ]
+        },
+        {
+          "title": "Creme de mascarpone",
+          "items": [
+            {
+              "amount": 300,
+              "unit": "ml",
+              "name": "natas",
+              "note": "35% de gordura, bem frias"
+            },
+            {
+              "amount": 100,
+              "unit": "g",
+              "name": "mascarpone",
+              "note": "frio"
+            },
+            {
+              "amount": 40,
+              "unit": "g",
+              "name": "açúcar em pó"
+            },
+            {
+              "amount": 1,
+              "unit": "c. de chá",
+              "name": "extrato de baunilha"
+            }
+          ]
+        },
+        {
+          "title": "Ganache firme",
+          "items": [
+            {
+              "amount": 200,
+              "unit": "g",
+              "name": "chocolate negro 55 a 60%",
+              "note": "picado"
+            },
+            {
+              "amount": 110,
+              "unit": "ml",
+              "name": "natas"
+            },
+            {
+              "amount": 20,
+              "unit": "g",
+              "name": "manteiga",
+              "note": "em pomada"
+            }
+          ]
+        },
+        {
+          "title": "Cogumelos de merengue",
+          "items": [
+            {
+              "amount": 1,
+              "unit": null,
+              "name": "receita de merengue suíço",
+              "note": "ver a receita; rende cerca de 25 cogumelos"
+            },
+            {
+              "amount": 50,
+              "unit": "g",
+              "name": "chocolate negro",
+              "note": "para unir e para as lamelas"
+            },
+            {
+              "amount": 1,
+              "unit": "c. de sopa",
+              "name": "cacau em pó",
+              "note": "para polvilhar"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "Merengue (véspera ou no início): faz o merengue suíço da receita. Com saco de pasteleiro e bico liso, faz pequenos domos de 3 a 4 cm (os chapéus) e cones de 3 cm (os pés) sobre papel vegetal. Seca no forno a 90 °C, 1 h a 1 h 30, e deixa arrefecer dentro do forno.",
+        "Biscuit: pré-aquece o forno a 180 °C e forra um tabuleiro de 30×40 cm com papel vegetal. Bate as gemas com metade do açúcar até ficarem pálidas e espessas. Bate as claras com o sal e o restante açúcar até ponto de neve firme. Incorpora a farinha e o cacau nas gemas e depois as claras, em três vezes, com movimentos de baixo para cima.",
+        "Cozer o biscuit: espalha a massa de modo uniforme e leva ao forno 10 a 12 minutos, até ao toque ficar elástico. Vira sobre um pano de cozinha polvilhado de açúcar, tira o papel e enrola logo com o pano, ainda quente. Deixa arrefecer enrolado: assim não racha.",
+        "Calda e frutos: ferve a água com o açúcar, deixa arrefecer e junta o Röteli. Para os frutos, coze-os ainda congelados com o açúcar em lume médio 6 a 8 minutos, até soltarem o sumo. Dissolve a maisena no Röteli, junta e deixa engrossar 1 minuto, até o sumo ficar espesso e brilhante, sem líquido solto. Deixa arrefecer por completo.",
+        "Creme: bate as natas bem frias com o mascarpone, o açúcar em pó e a baunilha até picos firmes. Não batas a mais, para não talhar.",
+        "Montar o tronco: desenrola o biscuit e pincela generosamente com a calda de Röteli. Espalha o creme, deixando 2 cm sem creme na ponta final, e distribui os frutos já frios, com pouco sumo. Enrola bem apertado, a partir da ponta mais comprida, e leva ao frigorífico 2 horas, embrulhado em película.",
+        "Ganache: aquece as natas até ferver, deita sobre o chocolate picado e deixa 1 minuto. Mexe do centro para fora até ficar lisa e junta a manteiga. Deixa a ganache em temperatura ambiente, a mexer de vez em quando, cerca de 1 hora, até ficar espessa e espalhável (28 a 30 °C).",
+        "Cobrir: corta uma ponta do tronco em diagonal e cola-a ao lado, como um ramo. Cobre todo o tronco com a ganache e, com as pontas de um garfo, faz linhas ao longo, para imitar a casca. Leva ao frigorífico 30 minutos para firmar.",
+        "Cogumelos: derrete o chocolate negro ao banho-maria. Com uma colher, põe um pouco no lado plano de cada chapéu e, com a ponta de uma faca, faz traços do centro para fora, para imitar as lamelas. Cola o pé ao centro e deixa firmar.",
+        "Acabamento: com um pincel seco, passa cacau em pó pelo topo de alguns chapéus, deixando outros brancos, para teres cogumelos castanhos e brancos. Põe-nos sobre o tronco, junto com ramos de alecrim ou hortelã e açúcar em pó como neve."
+      ],
+      "plating": "Serve o tronco sobre uma travessa comprida, com os cogumelos agrupados numa ponta, o açúcar em pó a imitar neve e um ramo pequeno de alecrim. Corta as fatias com uma faca quente e limpa entre cada corte.",
+      "tip": "Faz o biscuit e os frutos na véspera: o tronco fica melhor depois de uma noite no frio, e a ganache corta limpa. Se não quiseres álcool, troca o Röteli por sumo de cereja. Os cogumelos aguentam uma semana numa lata bem fechada.",
+      "image": null,
+      "videoUrl": null,
+      "relatedSlugs": [
         "merengue-suico"
       ]
     }
