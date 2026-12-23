@@ -742,6 +742,53 @@ export const recipes = [
       "Serve o tronco sobre uma travessa comprida, com os cogumelos agrupados numa ponta, o açúcar em pó a imitar neve e um ramo pequeno de alecrim. Corta as fatias com uma faca quente e limpa entre cada corte.",
     tip: "Faz o biscuit e os frutos na véspera: o tronco fica melhor depois de uma noite no frio, e a ganache corta limpa. Se não quiseres álcool, troca o Röteli por sumo de cereja. Os cogumelos aguentam uma semana numa lata bem fechada.",
   },
+  {
+    slug: "arvore-de-natal-de-pavlova",
+    title: "Árvore de Natal de pavlova com frutos vermelhos",
+    summary: "Discos de merengue suíço de tamanhos decrescentes, empilhados com creme de mascarpone e frutos vermelhos. Crocante por fora e macio por dentro.",
+    servings: 8,
+    activeTime: 60,
+    cookTime: 75,
+    cuisine: "Internacional",
+    seoDescription: "Árvore de Natal de pavlova com merengue suíço: discos empilhados com creme de mascarpone, framboesas e pistáchio. Tamanhos, forno e montagem passo a passo.",
+    categories: ["natal", "sobremesa", "bolos-e-pastelaria"],
+    related: ["merengue-suico", "tronco-de-natal-floresta-negra"],
+    publishedAt: "2026-12-23T14:00:00Z",
+    ingredientGroups: [
+      g("Merengue suíço de pavlova", [
+        i(200, "g", "claras", "cerca de 6 ovos, à temperatura ambiente"),
+        i(400, "g", "açúcar branco fino"),
+        i(2, "c. de chá", "amido de milho (maisena)"),
+        i(2, "c. de chá", "vinagre branco"),
+        i(1, "c. de chá", "extrato de baunilha"),
+        i(null, null, "Sal", "1 pitada"),
+      ]),
+      g("Creme de mascarpone", [
+        i(400, "ml", "natas", "35% de gordura, bem frias"),
+        i(100, "g", "mascarpone", "frio"),
+        i(40, "g", "açúcar em pó"),
+        i(1, "c. de chá", "extrato de baunilha"),
+      ]),
+      g("Decoração", [
+        i(300, "g", "frutos vermelhos frescos", "framboesas, morangos pequenos, mirtilos, groselhas"),
+        i(30, "g", "pistáchio", "picado grosso, para as folhas verdes"),
+        i(null, null, "Açúcar em pó", "para a neve"),
+        i(null, null, "Hortelã ou alecrim", "pequenos ramos"),
+      ]),
+    ],
+    steps: [
+      "Moldes: no verso de 2 folhas de papel vegetal, traça 6 círculos de 16, 14, 12, 10, 8 e 6 cm, bem espaçados, e mais um pequeno círculo de 4 cm para a estrela. Vira o papel, com os traços para baixo, sobre 2 tabuleiros. Liga o forno a 120 °C.",
+      "Merengue: faz o merengue suíço (ver a receita), com 200 g de claras e 400 g de açúcar. Aquece as claras com o açúcar e o sal a banho-maria, a mexer, até 65 °C e sem grãos de açúcar. Bate em velocidade alta 10 a 12 minutos, até ficar frio, firme e brilhante. Junta a maisena, o vinagre e a baunilha e envolve com a espátula.",
+      "Moldar: com uma espátula ou um saco de pasteleiro de bico largo, enche cada círculo com cerca de 2 cm de merengue, alisa o topo e faz as bordas ligeiramente irregulares. Com o que sobrar, faz uma estrela no círculo pequeno.",
+      "Cozer: leva ao forno 1 h 10 a 1 h 15 a 120 °C. Os discos devem ficar secos por fora e brancos, sem dourar. Desliga o forno e deixa arrefecer lá dentro, de preferência 2 horas ou de um dia para o outro, com a porta fechada. O interior fica macio, como marshmallow.",
+      "Creme: bate as natas frias com o mascarpone, o açúcar em pó e a baunilha até picos firmes. Mantém no frigorífico.",
+      "Montar: só na hora de servir (no máximo, 1 hora antes). Põe o disco maior no prato, com um pouco de creme por baixo, para não deslizar. Cobre com creme e frutos vermelhos e pousa o disco seguinte, ligeiramente rodado, para os ramos parecerem desencontrados. Repete até ao menor.",
+      "Acabamento: termina com o creme e a estrela de merengue no cimo. Espalha o pistáchio picado, uns frutos vermelhos como bolas de Natal, ramos de hortelã e açúcar em pó como neve.",
+    ],
+    plating:
+      "Serve inteira, no centro da mesa, em prato de pé ou travessa branca. Corta com uma faca de serra, em fatias verticais, de modo a mostrar as camadas.",
+    tip: "Os discos de merengue aguentam até 2 dias numa lata bem fechada, longe da humidade. O creme amolece o merengue, por isso a montagem é à última hora. Se um disco partir, cola-o com creme: ninguém vai ver sob os frutos. Não faças em dias de chuva.",
+  },
 ];
 
 export const menus = [
