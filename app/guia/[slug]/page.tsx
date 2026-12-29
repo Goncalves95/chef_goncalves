@@ -60,7 +60,7 @@ export default async function GuidePage({ params }: Props) {
       </header>
 
       {guide.image && (
-        <figure className="dish-photo guide-photo">
+        <figure className="dish-photo guide-photo" style={{ ["--ph" as string]: `url(${guide.image}?w=200&auto=format)` }}>
           <img src={`${guide.image}?w=1400&auto=format`} alt={guide.imageAlt || guide.title} loading="lazy" />
         </figure>
       )}

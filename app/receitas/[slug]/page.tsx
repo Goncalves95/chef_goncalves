@@ -142,7 +142,7 @@ export default async function RecipePage({ params }: Props) {
         {youTubeId(recipe.videoUrl) || !recipe.image ? (
           <VideoEmbed url={recipe.videoUrl} title={recipe.title} />
         ) : (
-          <figure className="dish-photo">
+          <figure className="dish-photo" style={{ ["--ph" as string]: `url(${recipe.image}?w=200&auto=format)` }}>
             <img
               src={`${recipe.image}?w=1400&auto=format`}
               alt={recipe.imageAlt || `${recipe.title}, receita do Chef Fernando Gonçalves`}
